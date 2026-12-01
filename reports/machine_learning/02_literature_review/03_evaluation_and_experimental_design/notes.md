@@ -24,11 +24,13 @@ This evidence supports a literature comparison of Silhouette, DBI, ARI, and resa
 - Primary paper: printed pages 53–65 correspond to PDF pages 1–13. Definition: pp. 55–56; display and aggregation: pp. 57–59; examples: pp. 60–63; related displays and alternatives: pp. 62–64.
 - The copy-ready definition, equation, and interpretation appear in [content.md](content.md). Keep literature claims linked to their source instead of treating the proposed protocol as a published finding.
 - Official documentation: distinguish sampling for metric calculation from selecting the clustering instance itself. Record both sets of observation IDs if both operations are used.
-- DBI paper: printed pp. 224–227 correspond to PDF pp. 1–4. Its article begins below references from the preceding article on p. 224. Definitions 4–5, distance/dispersion choices, and singleton limitations are on p. 225; examples and conclusion occupy pp. 225–227. The authors denote the overall index by $\overline{R}$; `content.md` uses DBI and $k$ for the number of clusters to avoid confusion with sample count.
+- DBI paper: printed pp. 224–227 correspond to PDF pp. 1–4. Its article begins below references from the preceding article on p. 224. Definitions 4–5, distance/dispersion choices, and singleton limitations are on p. 225; examples and conclusion occupy pp. 225–227. The authors denote the overall index by $\overline{R}$.
 - ARI paper: printed pp. 193–218 correspond to PDF pp. 1–26. Section 2 starts on p. 194; Section 2.1 on p. 197; Eqs. (3)–(5) are on p. 198; Section 2.2 and Table 3 are on pp. 200–201. The later matrix and triple-based generalizations are distinct from the ARI definition and are outside this synthesis.
 - Stability paper: use PDF page numbers for precise locations. Similarity measures: Sec. 2, pp. 2–4; model explorer: Sec. 3 and Fig. 2, pp. 4–5; distributions and experiments: Sec. 4, Figs. 3–7 and Table 1, pp. 5–10; discussion and conclusion: Secs. 5–6, pp. 10–11. The official proceedings identify the publication as volume 7, pp. 6–17 (2002).
 
 ## DBI Evidence and Comparison Notes
+
+For the reviewed Euclidean variant ($p=2$, $q=1$), let $\mu_i$ be the centroid of cluster $C_i$, $S_i$ its mean Euclidean distance to $\mu_i$, and $M_{ij}=\lVert\mu_i-\mu_j\rVert_2$. For $k$ clusters, $\operatorname{DBI}=\frac{1}{k}\sum_{i=1}^k\max_{j\ne i}(S_i+S_j)/M_{ij}$. Each cluster contributes equally. Coincident centroids leave the associated ratio undefined, and a later implementation would need a policy for this case and a tolerance for near-coincident centers. See [Davies and Bouldin](ref.md#davies1979-cluster-separation).
 
 | Reading point | What the paper establishes or reports | Limitation or interpretation for this review |
 |---|---|---|
@@ -129,6 +131,8 @@ Runtime begins with preprocessing the already selected feature table and ends wi
 DBI and resampling stability remain reviewed topics, but neither is an initial experimental output. Retain fixed-observation repetitions, failure/validity records, and objective/circuit/shot accounting. A single breast cancer dataset supplies within-dataset evidence; repeated starts, shot batches, or subsets do not become independent datasets. Report label/group counts for small subsets and do not generalize across datasets from these runs.
 
 ## Integrated Protocol Decisions
+
+The [experimental protocol notes](../../04_implementation/notes.md) hold the full procedure for timing, repetitions, resource budgets, and diagnostic runs.
 
 The protocol in `content.md` is a project proposal rather than a benchmark result or a teacher-prescribed design. Choose fixed-observation run count $R$, common evaluation observation sets, objective/shot limits, and a campaign cap after development-stage feasibility work. Freeze them before evaluation. No subset-pair count $P$ is required for the initial experiment. Fixed-observation score variation does not establish resampling robustness.
 
