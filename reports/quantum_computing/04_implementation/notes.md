@@ -1,5 +1,7 @@
 # Application technology stack
 
+The [QAOA implementation and results](01_optimizer_and_noise_results/content.md) document the measured optimizer and noise studies. The proposed settings and ZNE notes below preserve the earlier design rationale.
+
 The planned application uses a FastAPI backend to provide the API, validate inputs, and orchestrate shared algorithms and results. A React frontend will provide controls and result views. Reusable algorithms will remain separate from the interface in the development repository's `src/quantum_clustering/` directory.
 
 ## Proposed QAOA optimizer and noise experiment
