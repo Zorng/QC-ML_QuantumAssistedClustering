@@ -1,0 +1,7 @@
+# Sources for the adopted methods
+
+- The [optimizer and noise literature review](../../02_literature_review/04_optimizers_and_noise/content.md) motivates the comparison and discusses the proposed ZNE follow-up. The [evaluation topic](../../02_literature_review/05_evaluation_and_experimental_design/content.md) defines the quality scores independently for the quantum report.
+- QCluster-Lab's `docs/graph_objective.md` and `docs/qaoa_circuit.md` specify the cost convention, ordering of bits by sample ID, basis rotations, and decoding. The objective expectation retains the constant term of the Ising cost.
+- QCluster-Lab's `docs/optimizer_protocol.md` and `configs/optimizer_comparison.json` distinguish the original adapter settings from the settings for the matched WDBC runs. The evaluation counts include monitoring and gradient probes. The 36 gates in the cost example are parameterized gate occurrences, excluding the initial Hadamards.
+- QCluster-Lab's `docs/noise_protocol.md`, `configs/noise_experiments.json`, and `tests/test_qaoa_noise.py` specify and check the executed basis, placement, and zero-noise tolerance. The fixture uses screenshot rows 0–3, and the WDBC replay uses rows 0–7. The screenshot supplies only the directional readout probabilities.
+- See the [measured runs and evidence index](../../04_implementation/01_optimizer_and_noise_results/notes.md) for study configurations, versions, and run IDs.

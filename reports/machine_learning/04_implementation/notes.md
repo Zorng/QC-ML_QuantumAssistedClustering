@@ -1,5 +1,7 @@
 # Experimental Evaluation Protocol
 
+The [clustering implementation and results](01_clustering_evaluation_results/content.md) document the settings actually used and the measured outcomes. The original protocol notes below preserve the design rationale.
+
 The following protocol proposes a comparison of classical baselines and a small QAOA-assisted clustering demonstration on the labeled breast cancer dataset. Its main outputs are Silhouette, external ARI, and end-to-end runtime. The [ML literature review](../02_literature_review/03_evaluation_and_experimental_design/content.md) explains the metric choices and why DBI and resampling stability are deferred. Quantum PCA and simulated annealing are not assumed to be implemented. Budgets and repetition counts require later feasibility work; no project results or teacher-imposed numerical settings are asserted.
 
 Within the QAOA arm, the proposed optimizer comparison is COBYLA, first-order SPSA, and Adam, using the same declared graph objective, observation IDs, starting angle vectors, and final decoding policy. The QC optimizer review supplies the method details. This ML protocol applies the same headline metrics and timing boundary to all three configurations and the matched classical baselines; optimizer loss is reported separately from clustering quality.

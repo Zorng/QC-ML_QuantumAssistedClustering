@@ -4,7 +4,7 @@
 
 The Quantum Approximate Optimization Algorithm (QAOA) uses a quantum circuit to generate candidate solutions and a classical optimizer to choose the circuit angles. The circuit runs at a set of angles and produces bitstrings. These bitstrings estimate the expected objective value, which the optimizer uses to choose another set of angles. After optimization, fresh measurements at the returned angles give candidate assignments for decoding [[1]](ref.md#farhi2014-qaoa).
 
-In our clustering problem, the objective describes the cost of splitting a similarity graph into groups. We seek a lower expected graph cost. The [ML evaluation review](../../../machine_learning/02_literature_review/03_evaluation_and_experimental_design/content.md) explains how Silhouette, adjusted Rand index (ARI), and runtime assess the resulting partition and the cost of producing it. These measures answer different questions from the graph objective.
+In our clustering problem, the objective describes the cost of splitting a similarity graph into groups. We seek a lower expected graph cost. The [evaluation review](../05_evaluation_and_experimental_design/content.md) explains how Silhouette, adjusted Rand index (ARI), and runtime assess the resulting partition and the cost of producing it. These measures answer different questions from the graph objective.
 
 ## Why compare COBYLA, SPSA, and Adam?
 
@@ -18,9 +18,9 @@ We chose three methods that use different information to decide how to update th
 | **First-order SPSA** | Perturbs all angles together in a random direction, then evaluates the objective at the positive and negative perturbations. The two values estimate a gradient for the update [[4]](ref.md#spall1992-spsa). | Tests an approach that uses two objective estimates per perturbation pair regardless of the number of angles. Any extra monitoring is counted separately. |
 | **Adam** | Uses moving averages of the gradient and its elementwise square to adapt the size of each angle's update [[5]](ref.md#kingma2015-adam). | Gives us a comparison with a widely used adaptive gradient optimizer and lets us see whether the extra work of estimating its gradient helps on this task. |
 
-For sampled QAOA, we plan to estimate Adam's gradient using parameter-shift rules supported by the chosen gates and execution conditions. It evaluates the objective at shifted gate settings and combines the results. A single circuit angle can control several gates, so one gradient can require multiple shifted circuit evaluations [[6]](ref.md#pennylane-parameter-shift). The development adapter uses PennyLane's built-in Adam to apply a supplied gradient [[7]](ref.md#pennylane-adam-optimizer).
+For QAOA, we estimate Adam's gradient using parameter-shift rules for the circuit's Pauli rotations. The method evaluates the objective at shifted gate settings and combines the results. A single circuit angle can control several gates, so one gradient can require multiple shifted circuit evaluations [[6]](ref.md#pennylane-parameter-shift). The development adapter uses PennyLane's built-in Adam to apply the resulting gradient [[7]](ref.md#pennylane-adam-optimizer).
 
-Each method will use the same graph objective, initial angles, and execution conditions within a matched comparison. We will compare progress against objective evaluations and shots because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of circuit work.
+Within each matched comparison, the methods used the same graph objective, initial angles, and execution conditions. We compared progress against objective evaluations, circuit executions, shots, and simulation time because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of work. The [implementation and results](../../04_implementation/01_optimizer_and_noise_results/content.md) report the measured comparisons.
 
 ## What changes when measurements are noisy?
 
