@@ -84,7 +84,33 @@ Use parameter-shift expectations for the proposed finite-shot Adam route, condit
 
 For Adam, inherited `step_and_cost` evaluates a forward cost only when gradient computation has not already supplied one; a custom `grad_fn` leaves that forward value unavailable. Count the observed path without assuming a universal extra-call count. Fresh Adam instances or `reset` must clear moments and timestep between independent starts, instances, and execution conditions. Moment averaging does not undo gate noise, correct diagnoses, or perform ZNE.
 
+## Optimizer Update Equations
+
+For first-order SPSA, let the entries of $\Delta_t$ independently take $-1$ or $+1$ with equal probability. With step size $a_t$ and perturbation scale $c_t$, the [basic estimate and update](ref.md#spall1992-spsa) are
+
+$$
+\widehat g_{t,i}=
+\frac{\widehat L(\theta_t+c_t\Delta_t)-\widehat L(\theta_t-c_t\Delta_t)}{2c_t\Delta_{t,i}},
+\qquad
+\theta_{t+1}=\theta_t-a_t\widehat g_t.
+$$
+
+For Adam, let $g_t$ be the gradient estimate at $\theta_{t-1}$. The [original Algorithm 1](ref.md#kingma2015-adam) uses $m_0=v_0=0$ and elementwise operations.
+
+$$
+\begin{aligned}
+m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^{\odot2},\\
+\widehat m_t&=\frac{m_t}{1-\beta_1^t},\qquad
+\widehat v_t=\frac{v_t}{1-\beta_2^t},\\
+\theta_t&=\theta_{t-1}-\alpha
+\frac{\widehat m_t}{\sqrt{\widehat v_t}+\epsilon}.
+\end{aligned}
+$$
+
 ## Proposed Accounting and Controls
+
+The [quantum implementation notes](../../04_implementation/notes.md#proposed-qaoa-optimizer-and-noise-experiment) hold the detailed loss convention, noise conditions, ZNE procedure, and experiment budgets.
 
 | Item | Proposed treatment | Failure prevented |
 |---|---|---|
@@ -102,7 +128,7 @@ For Adam, inherited `step_and_cost` evaluates a forward cost only when gradient 
 
 For the inspected PennyLane path, `step` uses the perturbation evaluations; `step_and_cost` adds a forward evaluation at the pre-update point. The source initializes gain constants algebraically rather than measuring a calibration gradient. This observation applies to that implementation/version, not all SPSA libraries. Its generic documentation mentions Hamiltonian-term execution costs; for a diagonal QUBO, the measurement plan may share computational-basis samples, so actual grouping/executions must be recorded.
 
-Budget terminology in `content.md` counts charged base-cost expectation estimates, executed measurement groups, and shots separately. Each shifted setting inside an Adam gradient is charged, even when one software gradient call batches several settings. This avoids comparing a Python call count for Adam with objective estimates for SPSA or COBYLA. Training includes startup, in-run calibration, monitoring, derivatives, and restarts. Final evaluation and fixed-parameter diagnostics have separate reserved ledgers. Development tuning costs are disclosed separately from held-out evaluation. A finite-shot run with one fixed basis and $S$ shots per charged estimate has training usage $N_{\mathrm{train}}S$; this identity does not apply unchanged if measurement groups or shot allocations vary. Both the cap $B$ and the shot cap apply to all three optimizers; charge incomplete work after failures but retain the last completed iterate.
+The experimental protocol counts charged base-cost expectation estimates, executed measurement groups, and shots separately. Each shifted setting inside an Adam gradient is charged, even when one software gradient call batches several settings. This avoids comparing a Python call count for Adam with objective estimates for SPSA or COBYLA. Training includes startup, in-run calibration, monitoring, derivatives, and restarts. Final evaluation and fixed-parameter diagnostics have separate reserved ledgers. Development tuning costs are disclosed separately from held-out evaluation. A finite-shot run with one fixed basis and $S$ shots per charged estimate has training usage $N_{\mathrm{train}}S$; this identity does not apply unchanged if measurement groups or shot allocations vary. Both the cap $B$ and the shot cap apply to all three optimizers; charge incomplete work after failures but retain the last completed iterate.
 
 As a constructed accounting illustration, ten basic SPSA updates require 20 perturbation calls. If every update also requests one additional forward cost, the count becomes 30. With one measurement setting and 100 shots per call, these are 2,000 versus 3,000 shots, before any final evaluation. These arbitrary numbers illustrate accounting; they are neither proposed budgets nor project results.
 
