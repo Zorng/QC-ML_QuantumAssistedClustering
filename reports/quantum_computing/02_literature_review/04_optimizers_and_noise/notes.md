@@ -28,6 +28,10 @@ Additional reading on 2026-11-27:
 
 Bibliographic identities, exact supporting locations, access outcomes, and local citation numbers are in [ref.md](ref.md).
 
+## Established Methods and Project Choices
+
+The review adopts the cited QAOA construction, optimizer update rules, and ZNE method. The expected-cost expression describes what the circuit is scored on and supplies a common target for the optimizer comparison. The affine loss conversion is optional interface bookkeeping: use the raw expected cost when lower is better, or its negative when higher is better; introduce an offset or scale only with a stated reason. Fix any conversion across optimizers and record raw costs, since a changed scale can affect optimizer settings and stopping behavior. The graph objective and feasibility requirements still need agreement with the clustering/QAOA review; the generic conversion does not select them. Proposed budgets, observation sets, and diagnostic settings are experimental-design choices, while the sampling and ZNE accounting examples are derived calculations. None is a measured project result.
+
 ## Source Comparison
 
 | Source | Method or question | Assumptions | Evidence read | Limitations | Project relevance |
@@ -80,7 +84,33 @@ Use parameter-shift expectations for the proposed finite-shot Adam route, condit
 
 For Adam, inherited `step_and_cost` evaluates a forward cost only when gradient computation has not already supplied one; a custom `grad_fn` leaves that forward value unavailable. Count the observed path without assuming a universal extra-call count. Fresh Adam instances or `reset` must clear moments and timestep between independent starts, instances, and execution conditions. Moment averaging does not undo gate noise, correct diagnoses, or perform ZNE.
 
+## Optimizer Update Equations
+
+For first-order SPSA, let the entries of $\Delta_t$ independently take $-1$ or $+1$ with equal probability. With step size $a_t$ and perturbation scale $c_t$, the [basic estimate and update](ref.md#spall1992-spsa) are
+
+$$
+\widehat g_{t,i}=
+\frac{\widehat L(\theta_t+c_t\Delta_t)-\widehat L(\theta_t-c_t\Delta_t)}{2c_t\Delta_{t,i}},
+\qquad
+\theta_{t+1}=\theta_t-a_t\widehat g_t.
+$$
+
+For Adam, let $g_t$ be the gradient estimate at $\theta_{t-1}$. The [original Algorithm 1](ref.md#kingma2015-adam) uses $m_0=v_0=0$ and elementwise operations.
+
+$$
+\begin{aligned}
+m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^{\odot2},\\
+\widehat m_t&=\frac{m_t}{1-\beta_1^t},\qquad
+\widehat v_t=\frac{v_t}{1-\beta_2^t},\\
+\theta_t&=\theta_{t-1}-\alpha
+\frac{\widehat m_t}{\sqrt{\widehat v_t}+\epsilon}.
+\end{aligned}
+$$
+
 ## Proposed Accounting and Controls
+
+The [quantum implementation notes](../../04_implementation/notes.md#proposed-qaoa-optimizer-and-noise-experiment) hold the detailed loss convention, noise conditions, ZNE procedure, and experiment budgets.
 
 | Item | Proposed treatment | Failure prevented |
 |---|---|---|
@@ -98,7 +128,7 @@ For Adam, inherited `step_and_cost` evaluates a forward cost only when gradient 
 
 For the inspected PennyLane path, `step` uses the perturbation evaluations; `step_and_cost` adds a forward evaluation at the pre-update point. The source initializes gain constants algebraically rather than measuring a calibration gradient. This observation applies to that implementation/version, not all SPSA libraries. Its generic documentation mentions Hamiltonian-term execution costs; for a diagonal QUBO, the measurement plan may share computational-basis samples, so actual grouping/executions must be recorded.
 
-Budget terminology in `content.md` counts charged base-cost expectation estimates, executed measurement groups, and shots separately. Each shifted setting inside an Adam gradient is charged, even when one software gradient call batches several settings. This avoids comparing a Python call count for Adam with objective estimates for SPSA or COBYLA. Training includes startup, in-run calibration, monitoring, derivatives, and restarts. Final evaluation and fixed-parameter diagnostics have separate reserved ledgers. Development tuning costs are disclosed separately from held-out evaluation. A finite-shot run with one fixed basis and $S$ shots per charged estimate has training usage $N_{\mathrm{train}}S$; this identity does not apply unchanged if measurement groups or shot allocations vary. Both the cap $B$ and the shot cap apply to all three optimizers; charge incomplete work after failures but retain the last completed iterate.
+The experimental protocol counts charged base-cost expectation estimates, executed measurement groups, and shots separately. Each shifted setting inside an Adam gradient is charged, even when one software gradient call batches several settings. This avoids comparing a Python call count for Adam with objective estimates for SPSA or COBYLA. Training includes startup, in-run calibration, monitoring, derivatives, and restarts. Final evaluation and fixed-parameter diagnostics have separate reserved ledgers. Development tuning costs are disclosed separately from held-out evaluation. A finite-shot run with one fixed basis and $S$ shots per charged estimate has training usage $N_{\mathrm{train}}S$; this identity does not apply unchanged if measurement groups or shot allocations vary. Both the cap $B$ and the shot cap apply to all three optimizers; charge incomplete work after failures but retain the last completed iterate.
 
 As a constructed accounting illustration, ten basic SPSA updates require 20 perturbation calls. If every update also requests one additional forward cost, the count becomes 30. With one measurement setting and 100 shots per call, these are 2,000 versus 3,000 shots, before any final evaluation. These arbitrary numbers illustrate accounting; they are neither proposed budgets nor project results.
 
@@ -166,7 +196,7 @@ This is a single-dataset exploratory comparison. Different observation subsets, 
 
 The project README identifies graph-based QAOA clustering, open optimizer choices, and no implemented dependency stack. No completed algorithm or software selection is assumed. The QAOA topic files and ML evaluation files on `main` are empty at the inspected revision `0167d18`.
 
-The existing ML evaluation draft was read from `machine-learning/3` at `17bb112` without merging or editing it. This is a technical compatibility check against that draft, not final cross-topic agreement. Its relevant proposed controls are common observation IDs, scaled original-space internal metrics, labels reserved for evaluation, independent evaluation instances, separate shot/gate/readout conditions, and budget-dependent repetitions. The current QC proposal preserves shared scoring, label isolation, and resource controls, but narrows the initial experimental outputs to Silhouette, external ARI, and runtime on one labeled breast cancer dataset. DBI and resampling-stability experiments are deferred. The broader ML draft still needs alignment with this narrower experimental scope; its literature coverage is retained. Within-dataset repetitions do not satisfy an independent-dataset comparison by relabeling them as independent instances.
+The ML evaluation draft at `machine-learning/3`, revision `702ca26`, was checked for compatibility. Its main outputs, common observation IDs, original-space Silhouette, diagnosis-label isolation, runtime boundary, deferred DBI/resampling scope, and separate diagnostic accounting agree with this QC proposal. The three-optimizer comparison also requires explicit accounting for all Adam gradient circuits alongside COBYLA evaluations and SPSA perturbations. Dataset metadata, preprocessing, task/decoding rules, numerical budgets, and execution settings still require agreement. Within-dataset repetitions do not establish independent-dataset validation.
 
 Research files in related topics have not established a final graph loss, balance constraint, compiled gate basis, or noise profile. Those dependencies remain unresolved; no lesson completion or experimental result is inferred from a placeholder folder.
 
