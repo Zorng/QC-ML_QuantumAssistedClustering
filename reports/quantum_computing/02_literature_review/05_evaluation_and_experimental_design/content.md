@@ -1,12 +1,14 @@
 # Evaluation and experimental design
 
-## How we assess the partition
+This subsection introduces the measures used to assess clustering outcomes and the protocol for comparing computational work. It distinguishes the quality of a returned partition from the resources required to produce it.
+
+## Clustering quality assessment
 
 Silhouette measures how close a point is to its own cluster relative to its closest alternative cluster. A high score indicates better separation in the chosen feature space. We score each method on the same z-score-scaled original features, even when the clustering uses principal components or a similarity graph [[1]](ref.md#scikit-learn-silhouette-score).
 
 The adjusted Rand index (ARI) compares pairs of points across the predicted partition and the reference diagnoses. It corrects agreement for chance and gives a score of 1 for identical partitions with any group names. We use diagnoses after clustering to compute ARI [[2]](ref.md#scikit-learn-adjusted-rand-score).
 
-## How we compare the work
+## Computational resources and comparison protocol
 
 The optimizer minimizes an expected graph cost over all circuit outcomes. The decoder reports one measured assignment with two nonempty groups. Silhouette and ARI score that assignment, while simulator time, circuit executions, and shots describe the work used to produce it.
 

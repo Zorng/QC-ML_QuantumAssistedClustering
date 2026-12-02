@@ -1,4 +1,6 @@
-### Graph-based clustering and QAOA
+This subsection connects similarity-based graph partitioning to a quantum optimization approach. It introduces the clustering objective, its binary and Ising representations, and the QAOA procedure used to seek low-cost assignments.
+
+### Graph partitioning and the clustering objective
 
 Clustering groups similar samples without using their class labels. A similarity graph represents each sample by a vertex and gives each pair a nonnegative weight $w_{ij}$: a larger weight indicates greater similarity, and an absent edge has weight zero. A cut separates the vertices into two groups; its weight is the sum of weights crossing between them. Minimizing this cut tends to keep strongly similar samples together. Lucas describes an Ising formulation of minimum graph partitioning with an equal-size penalty for an even number of vertices [[1]](ref.md#lucas2014-ising). The project's weighted, soft-balance objective below adapts that idea; it is a modeling choice rather than a result established by that paper.
 
