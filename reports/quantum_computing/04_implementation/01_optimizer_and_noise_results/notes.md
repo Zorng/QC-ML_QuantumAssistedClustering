@@ -39,3 +39,20 @@ Artifact paths below are relative to the QCluster-Lab root.
 | Eight-qubit WDBC | 4901 | `run-f14f1aecee8f4e79b83b55a14a9ce379` | `run-5ea158995a384fcc820c830e47a5eb24` | `run-51bf925a4f454a088e4b57229f9747b7` |
 | Eight-qubit WDBC | 4902 | `run-87e76d9cc3054a9f8699250fd87b6567` | `run-cb352265c43d43bf8a4111a09e42da28` | `run-038180bbe8df4c668d32cff96c7f9ad2` |
 | Eight-qubit WDBC | 4903 | `run-23441d5e9c2e441a9b21fb208a7e8cbc` | `run-9d93c955a94d46d18b0cd6f9239de6f7` | `run-b87abca62d7f4c9ea111a708557a257d` |
+
+## End-to-end benchmark (#40)
+
+- Source: `notebooks/15_end_to_end_comparison.ipynb` and `configs/end_to_end_comparison.json`. File SHA-256 `9de7ec32d4832b1c9407ed1c70db359b43023a3f183792e32d8df3fd73d038b7`.
+- The baseline evidence uses all 24 v1 records listed below. For each method, medians and extrema come from `metrics.silhouette.value`, `metrics.ari.value`, and `timing.end_to_end_seconds`. `resources.total` supplies the circuit and shot counts. The optimum check uses the notebook's `qaoa_objective_gap` on the saved graph.
+- Each run ID below resolves to `results/end_to_end_comparison/<run-id>/record.json` and its sibling exports.
+
+| Subset seed | K-Means run ID | Spectral run ID | QAOA run ID |
+|---:|---|---|---|
+| 0 | `run-bce20c1966dd4166b95c699a22e8ecbb` | `run-40b020c2866c451cb14038cc90173bf4` | `run-f8378b8e2d004604b63daa6c1d750b3f` |
+| 1 | `run-62e1bd27dd34456f96ffb190a7fba0e8` | `run-2cd0880839674b649487843a25fdb065` | `run-4605ed570d784409929327d6ca628aa9` |
+| 2 | `run-02df7249d83d4450a5be8d222cfce60d` | `run-8f3f388991304f9c9420f3b8a825740c` | `run-e9e9b581d1b8446ca61219bd66f30288` |
+| 3 | `run-83759c3976c84d4e9a30cc15d1054d49` | `run-a0699eb1f3014eaeb74c41ac7d6ca384` | `run-a0711b482b8d47fe861ce4c3a4735745` |
+| 4 | `run-92ab97be6857401687b24338d36061e4` | `run-04dd6d7a899c4513a229e34bf554e059` | `run-56a2d3919c174ac1908a6d4231eb2eeb` |
+| 5 | `run-6d911ea4aaa84008bf3e744b323df0e4` | `run-c03629d22156483693077f272770d770` | `run-cadcbf71edad425ea766154e36cc1387` |
+| 6 | `run-831e3fa23ce44cb5b58a3d2b386340da` | `run-a19cbbc4f3624acd9aea07eb6112a72e` | `run-b618b301f69c4957b2c1b5eb00aaff3a` |
+| 7 | `run-9f63a761c1df479fb76e7bc1223b391c` | `run-8a611d70fbca4a788bd1c539eeccdc1c` | `run-e052cd872aa7468f987b671f29239330` |
