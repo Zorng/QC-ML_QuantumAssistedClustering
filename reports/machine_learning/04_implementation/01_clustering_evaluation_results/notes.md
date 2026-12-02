@@ -23,6 +23,43 @@ Artifact paths below are relative to the QCluster-Lab root.
 | 6 | `run-831e3fa23ce44cb5b58a3d2b386340da` | `run-a19cbbc4f3624acd9aea07eb6112a72e` | `run-b618b301f69c4957b2c1b5eb00aaff3a` |
 | 7 | `run-9f63a761c1df479fb76e7bc1223b391c` | `run-8a611d70fbca4a788bd1c539eeccdc1c` | `run-e052cd872aa7468f987b671f29239330` |
 
-## Optimizer and noise findings in the ML report
 
-- The discussion uses the same #48 and #49 run sets as the quantum report. See its [run index](../../../quantum_computing/04_implementation/01_optimizer_and_noise_results/notes.md) for the exact configurations, tables, and run IDs.
+## Optimizer and noise study settings
+
+The matched optimizer study used WDBC subsets selected without diagnoses with seeds 4801 and 4802; two seed pairs per subset were paired across COBYLA, SPSA, and Adam. Seed 48 was reserved for development. Each comparison used the same two principal components, full RBF graph with median-distance bandwidth, balance weight 1, depth p=1, initial angles (0.2, 0.2), and 1,024 fresh final shots. Exact and ideal finite-shot training each had a 400-objective-evaluation cap; finite-shot training used 256 shots per evaluation and a 102,400-shot cap. There were no automatic restarts or calibration calls.
+
+The frozen-angle noise study used the three measurement-root seeds 4901–4903 for the ideal, gate-only, and readout-only conditions on each of the four-qubit fixture and eight-qubit WDBC circuit. WDBC reused the #48 finite-shot COBYLA run identified below; the model and readout details are in the saved configuration. These are simulated conditions, not hardware runs.
+
+## Matched optimizer study (#48)
+
+- Source: `notebooks/16_optimizer_comparison.ipynb` and `configs/optimizer_comparison.json`. File SHA-256 `62fdaaee3f3e4c9ad993f2dcc5af8ce28b505ba5e9b7a29f88f8b6bd2ea4abd0`.
+- Saved study: `results/optimizer_comparison/evaluation-5d3346609a8847bbb919a343d7293204`. It contains the configuration snapshot, `attempts.csv`, `summary.csv`, `convergence.csv`, `budget_preflight.csv`, `exact_diagnostics.csv`, and `runs/<run-id>/record.json`.
+- The optimizer evidence uses `summary.csv` for group medians and `attempts.csv` for ranges, unused budgets, and termination reasons. The exact-expected-cost values reuse the probabilities obtained at final sampling. `exact_diagnostics.csv` accounts for 256 classical assignment evaluations per subset and zero circuit executions or shots. It lists both unconstrained and two-group minima. The report uses the two-group minimum.
+
+| Training | Subset seed | Repeat | COBYLA run ID | SPSA run ID | Adam run ID |
+|---|---:|---:|---|---|---|
+| Exact | 4801 | 1 | `run-03569070c326480ca1203b4584fda126` | `run-dd0087d794e841818d77fa3bb7fb8565` | `run-8e5efd575826425eab7d7029b863f6c1` |
+| Exact | 4801 | 2 | `run-907d4180b65c4bb8ba67d43441043a9f` | `run-491dc7885a034e8faf7b5738817bc2e5` | `run-72081dbc7a144891ac5161e6529f2dd7` |
+| Exact | 4802 | 1 | `run-e4e48cb90b2b4492a080cd570709ef55` | `run-47c13365b2c348869237fa14dc31cec8` | `run-5d6a2636085d423a874d4f9ac35f2581` |
+| Exact | 4802 | 2 | `run-56ee6c9c73f74644b48e8d6ce11a9a67` | `run-098dcc06ecec490c884b2d1f212f89cf` | `run-640db81b95dc40b29829966a87c0b4b4` |
+| Ideal finite shot | 4801 | 1 | `run-8a9d4145973f4621be69fc8f3cd2ce27` | `run-ae25b1201448495ba104bb988f37f0c1` | `run-311e6a7574234d84b516acc934f1af4f` |
+| Ideal finite shot | 4801 | 2 | `run-90189c0347f1412ab96317b119634bf0` | `run-bc55a0b55836430fba554a08436c5797` | `run-0b40ef0ca23d457a983a932ddeb5b602` |
+| Ideal finite shot | 4802 | 1 | `run-ad4b6dc60f324cdd8237174324322e9d` | `run-b14ae594c09b4952811521acf9d96aba` | `run-e200a2b0278c4eefb27ec343eb98e6bf` |
+| Ideal finite shot | 4802 | 2 | `run-083c6126065046a0b27b658da4403afd` | `run-736ce71be96a40dbaffdba2bf890b861` | `run-d64d364b708e4500a7e189a071a38b99` |
+
+## Frozen-angle noise study (#49)
+
+- Source: `notebooks/17_noise_experiments.ipynb` and `configs/noise_experiments.json`. File SHA-256 `fed3ddda9de8a119aefd7d07d0bb3a406b9cb05b1aee9cb90a06998a22e93a71`.
+- Saved study: `results/noise_experiments/study-3465b9ce96164db68af09d96ea7d4dab`. It contains the configuration snapshot, the fixture and WDBC attempt/summary CSV files, both plots, and `runs/<run-id>/record.json`.
+- All nine WDBC runs share the frozen parameter source `run-8a9d4145973f4621be69fc8f3cd2ce27` from the #48 table. `QCLUSTER_NOISE_SOURCE_DIR` points Notebook 17 to the #48 study when reproducing WDBC. The four-wire fixture uses the angles in its config.
+- Noise evidence uses `fixture_summary.csv` and `wdbc_summary.csv`; the WDBC measurement batches are listed below.
+- The transcribed `ibm_boston` readout data and the synthetic gate rates are in the configuration snapshot. Exact simulation, finite sampling, and the source of the frozen angles are recorded for each attempt.
+
+| Circuit | Measurement root seed | Ideal run ID | Gate-only run ID | Readout-only run ID |
+|---|---:|---|---|---|
+| Four-qubit fixture | 4901 | `run-b25dd981c4ee40d38d743f2e7ea70a18` | `run-001a5f2a8f5244b8ad34ebd469d9637b` | `run-b2e8b3d90efd4de2939db50e751b8558` |
+| Four-qubit fixture | 4902 | `run-a833a91514e94269a12515af6f0138e2` | `run-78ae315d3834480fbd6138059dc9fcea` | `run-c9f7ccc99d314c2dbc365d260e651136` |
+| Four-qubit fixture | 4903 | `run-a5b48e921f264ad4acc5a8eee3473838` | `run-9fdeec51228641809803831e3244cb16` | `run-870f1fb1c0464dc1a73423964d311826` |
+| Eight-qubit WDBC | 4901 | `run-f14f1aecee8f4e79b83b55a14a9ce379` | `run-5ea158995a384fcc820c830e47a5eb24` | `run-51bf925a4f454a088e4b57229f9747b7` |
+| Eight-qubit WDBC | 4902 | `run-87e76d9cc3054a9f8699250fd87b6567` | `run-cb352265c43d43bf8a4111a09e42da28` | `run-038180bbe8df4c668d32cff96c7f9ad2` |
+| Eight-qubit WDBC | 4903 | `run-23441d5e9c2e441a9b21fb208a7e8cbc` | `run-9d93c955a94d46d18b0cd6f9239de6f7` | `run-b87abca62d7f4c9ea111a708557a257d` |

@@ -1,6 +1,6 @@
 # Report writing guide
 
-Both reports follow the main section order of the previous year's QuCrypt report. The implementation, experiment run identifiers, and results are shared; the explanations emphasize the relevant course.
+Both reports follow the main section order of the previous year's QuCrypt report. Each report is a standalone PDF: include the foundations, methods, evidence, citations, and figures needed to understand its own conclusions. The implementation and experiment identifiers may be shared; reproduce the necessary context in each report and keep values consistent for the same run.
 
 ## Section order
 
@@ -79,6 +79,8 @@ Style source: [IEEE Reference Guide, 2018 edition, IEEE-hosted copy](https://edu
 
 ## References and shared results
 
+Each report must stand alone without links to the other report. Repeat relevant foundations and evidence where needed, with citations and figures in the report that uses them. For the final PDF, replace same-report Markdown links to sections or figures with appropriate internal section, table, or figure references; do not rely on raw Markdown or drafting notes. Assemble and verify each report’s references separately.
+
 Collect section sources in each `ref.md` using the IEEE convention above. Consolidate and deduplicate them into `06_references/content.md` for the final bibliography. In the references section itself, `notes.md` and `ref.md` can hold bibliography cleanup notes and source metadata; its figure folder may remain unused.
 
 Keep authoritative experiment outputs in the shared `results/` directory. When placing an exported figure in a section folder, record its run identifier, configuration, and source artifact path in `notes.md`. Both reports must use the same values for the same run.
@@ -106,7 +108,7 @@ The ML literature review has three topic directories inside `machine_learning/02
 - `02_clustering_and_similarity_graphs/`: K-Means, spectral clustering, similarity graph construction, and balance assumptions.
 - `03_evaluation_and_experimental_design/`: internal and external metrics, stability, sampling, and reproducible comparisons.
 
-Sources and reading notes can be cross-referenced between reports where topics overlap. Keep each report's synthesis specific to its subject: representation and clustering effects for ML, quantum methods and resources for QC.
+Sources may be reused between reports where topics overlap, but each report must contain its own sufficient explanation and citations. Keep each report's synthesis specific to its subject: representation and clustering effects for ML, quantum methods and resources for QC.
 
 Each contains `content.md`, `notes.md`, `ref.md`, and `02_figures/`. The figure prefix refers to report section 2, not the topic number. Topic files are the source material for their respective subsections; section-level files remain available for the assembled review, synthesis, and consolidated references.
 
