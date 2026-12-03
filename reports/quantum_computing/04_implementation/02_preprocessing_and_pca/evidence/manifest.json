@@ -1,0 +1,1051 @@
+{
+  "comparison_id": "45bbc1f2-7629-4cd3-814c-dff2080369e2",
+  "configuration": {
+    "feature_names": [
+      "mean_radius",
+      "mean_texture"
+    ],
+    "subset_size": 64,
+    "subset_seed": 42,
+    "scaling_methods": [
+      "zscore",
+      "range"
+    ],
+    "retained_components": 1,
+    "phase_bits": 8,
+    "shots_per_setting": 8192,
+    "quantum_seeds": [
+      7,
+      42,
+      101
+    ]
+  },
+  "configuration_sha256": "fe342c7fabc35a6cce38ba02971701f783eb38fe5797554e6e494ace15166044",
+  "code": {
+    "commit": null,
+    "dirty": null,
+    "reason": "git metadata unavailable"
+  },
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "qiskit": "2.3.1",
+    "matplotlib": "3.11.2"
+  },
+  "memory": {
+    "value": null,
+    "reason": "not measured"
+  },
+  "runs": [
+    {
+      "dataset": "synthetic",
+      "scaling": "zscore",
+      "seed": 7,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic",
+      "scaling": "zscore",
+      "seed": 42,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic",
+      "scaling": "zscore",
+      "seed": 101,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic",
+      "scaling": "range",
+      "seed": 7,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic",
+      "scaling": "range",
+      "seed": 42,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "synthetic",
+      "scaling": "range",
+      "seed": 101,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "zscore",
+      "seed": 7,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "zscore",
+      "seed": 42,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "zscore",
+      "seed": 101,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "range",
+      "seed": 7,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "range",
+      "seed": 42,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "wdbc",
+      "scaling": "range",
+      "seed": 101,
+      "status": "completed",
+      "resources": {
+        "circuit_executions": 8,
+        "shots": 32768
+      },
+      "circuits": [
+        {
+          "basis": "phase",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "phase",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "X",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 150,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Y",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 151,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 0,
+          "depth": 97,
+          "operations": {
+            "u": 148,
+            "cx": 84
+          }
+        },
+        {
+          "basis": "Z",
+          "initial": 1,
+          "depth": 97,
+          "operations": {
+            "u": 149,
+            "cx": 84
+          }
+        }
+      ]
+    }
+  ]
+}
