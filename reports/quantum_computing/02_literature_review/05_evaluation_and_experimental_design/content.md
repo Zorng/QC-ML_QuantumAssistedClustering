@@ -4,9 +4,9 @@ This subsection introduces the measures used to assess clustering outcomes and t
 
 ## Clustering quality assessment
 
-Silhouette measures how close a point is to its own cluster relative to its closest alternative cluster. A high score indicates better separation in the chosen feature space. We score each method on the same z-score-scaled original features, even when the clustering uses principal components or a similarity graph [[1]](ref.md#scikit-learn-silhouette-score).
+Silhouette measures how close a point is to its own cluster relative to its closest alternative cluster. A high score indicates better separation in the chosen feature space. We score each method on the same z-score-scaled original features, even when the clustering uses principal components or a similarity graph [[1]](ref.md#scikit-learn-clustering-evaluation).
 
-The adjusted Rand index (ARI) compares pairs of points across the predicted partition and the reference diagnoses. It corrects agreement for chance and gives a score of 1 for identical partitions with any group names. We use diagnoses after clustering to compute ARI [[2]](ref.md#scikit-learn-adjusted-rand-score).
+The adjusted Rand index (ARI) compares pairs of points across the predicted partition and the reference diagnoses. It corrects agreement for chance and gives a score of 1 for identical partitions with any group names. We use diagnoses after clustering to compute ARI [[1]](ref.md#scikit-learn-clustering-evaluation).
 
 ## Computational resources and comparison protocol
 

@@ -4,7 +4,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## farhi2014-qaoa
 
-[1] E. Farhi, J. Goldstone, and S. Gutmann, “A quantum approximate optimization algorithm,” arXiv:1411.4028v1 [quant-ph], Nov. 2014. [Online]. Available: https://arxiv.org/abs/1411.4028v1
+[1] E. Farhi, J. Goldstone, and S. Gutmann, “A quantum approximate optimization algorithm,” arXiv:1411.4028v1, 2014, doi: [10.48550/arXiv.1411.4028](https://doi.org/10.48550/arXiv.1411.4028). [Online]. Available: [open full text](https://arxiv.org/pdf/1411.4028v1).
 
 - **Identity/version:** Original preprint, v1, submitted Nov. 14, 2014; title, all three authors, identifier, and version checked against its first page and arXiv record. No journal publication or DOI asserted.
 - **Public full text:** [Versioned PDF](https://arxiv.org/pdf/1411.4028v1).
@@ -14,7 +14,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## pellowjarman2024-qaoa-optimizers-noise
 
-[2] A. Pellow-Jarman, S. McFarthing, I. Sinayskiy, D. K. Park, A. Pillay, and F. Petruccione, “The effect of classical optimizers and Ansatz depth on QAOA performance in noisy devices,” *Scientific Reports*, vol. 14, Art. no. 16011, 2024, doi: [10.1038/s41598-024-66625-6](https://doi.org/10.1038/s41598-024-66625-6).
+[2] A. Pellow-Jarman, S. McFarthing, I. Sinayskiy, D. K. Park, A. Pillay, and F. Petruccione, “The effect of classical optimizers and Ansatz depth on QAOA performance in noisy devices,” *Scientific Reports*, vol. 14, Art. no. 16011, 2024, doi: [10.1038/s41598-024-66625-6](https://doi.org/10.1038/s41598-024-66625-6). [Online]. Available: [open full text](https://www.nature.com/articles/s41598-024-66625-6).
 
 - **Verified metadata:** Author list, title, journal, year, volume, article number, and DOI checked directly in the supplied published PDF, `s41598-024-66625-6.pdf`, pp. 1 and 11. The article number is not a page range.
 - **Public full text:** [Author preprint, arXiv v2](https://arxiv.org/pdf/2307.10149v2); [readable HTML v2](https://arxiv.org/html/2307.10149v2). [Version record](https://arxiv.org/abs/2307.10149v2): originally submitted July 19, 2023, revised July 11, 2024. This is an alternate version of the same publication, not an additional independent source.
@@ -25,7 +25,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## scipy-cobyla
 
-[3] SciPy developers, “minimize(method='COBYLA'),” *SciPy Documentation*. Accessed: Nov. 22, 2026. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyla.html
+[3] SciPy developers, “minimize(method='COBYLA'),” *SciPy Documentation*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyla.html. [Accessed: Nov. 22, 2026].
 
 - **Type/version:** Official method/API documentation, observed SciPy v1.18.0. No publication date or DOI asserted for this page.
 - **Public full text:** [Method/options](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyla.html); supplementary [fmin_cobyla algorithm explanation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_cobyla.html).
@@ -34,7 +34,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## spall1992-spsa
 
-[4] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632).
+[4] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
 
 - **Verified metadata:** Author, title, journal, volume, issue, month/year, and page range checked in the supplied scanned PDF. The DOI resolves to IEEE document 119632; the publisher presents a JavaScript/robot-check page, so publisher full-text access is not claimed. Publication identity also matches the [author's institutional reference list](https://www.jhuapl.edu/spsa/Pages/References-List_Ref.htm).
 - **Public full text:** [Author/institution-hosted PDF](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
@@ -44,7 +44,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## kingma2015-adam
 
-[5] D. P. Kingma and J. L. Ba, “Adam: A method for stochastic optimization,” in *Proc. 3rd Int. Conf. Learn. Represent. (ICLR)*, San Diego, CA, USA, 2015. [Online]. Available: https://arxiv.org/abs/1412.6980
+[5] D. P. Kingma and J. L. Ba, “Adam: A method for stochastic optimization,” in *Proc. 3rd Int. Conf. Learn. Represent. (ICLR)*, San Diego, CA, USA, 2015. [Online]. Available: https://arxiv.org/abs/1412.6980.
 
 - **Verified identity/version:** Title, authors, ICLR 2015 publication statement, and version checked against the supplied `adam.pdf` and arXiv record. The local file has 15 pages and identifies arXiv:1412.6980v9, Jan. 30, 2017. The first arXiv submission was Dec. 22, 2014; these dates distinguish the preprint/version from the 2015 conference publication. No journal volume, page range, or conference DOI asserted.
 - **Stable identifier:** [arXiv:1412.6980v9](https://arxiv.org/abs/1412.6980v9). The record also supplies [10.48550/arXiv.1412.6980](https://doi.org/10.48550/arXiv.1412.6980), an arXiv-record DOI rather than an independently asserted conference DOI.
@@ -53,9 +53,15 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 - **Supporting locations:** pp. 1–3, Introduction, Algorithm 1, Sections 2–3: adaptive moment estimation, elementwise updates, hyperparameters, and initialization-bias correction. Section 4, p. 4: stated convex-analysis assumptions; not adopted as a QAOA guarantee. Section 6 setup and examples, pp. 5–6: classical ML tasks, common initialization, and best settings after a dense hyperparameter search.
 - **Reading boundary:** Targeted method, assumptions, and experimental-context reading. Appendix proofs, AdaMax, and the remaining experiments were not comprehensively reviewed; no general nonconvex convergence theorem or quantum noise-removal claim is drawn from this source.
 
+## schuld2019-analytic-gradients
+
+[6] M. Schuld, V. Bergholm, C. Gogolin, J. Izaac, and N. Killoran, “Evaluating analytic gradients on quantum hardware,” *Phys. Rev. A*, vol. 99, Art. no. 032331, 2019, doi: 10.1103/PhysRevA.99.032331. [Online]. Available: [open full text](https://arxiv.org/pdf/1811.11184).
+
+- [Open author manuscript](https://arxiv.org/abs/1811.11184), accessed Dec. 2, 2026. The single-gate shift derivation supports the two-evaluation rule used with the project's chain rule.
+
 ## pennylane-parameter-shift
 
-[6] PennyLane developers, “param_shift,” *PennyLane Documentation*. Accessed: Nov. 27, 2026. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.gradients.param_shift.html
+Supplementary reading (not cited in report prose): PennyLane developers, “param_shift,” *PennyLane Documentation*. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.gradients.param_shift.html. [Accessed: Nov. 27, 2026].
 
 - **Type/version:** Official gradient-transform API, observed PennyLane 0.45.1. No publication date or DOI asserted for this page.
 - **Public full text:** [Parameter-shift transform](https://docs.pennylane.ai/en/stable/code/api/pennylane.gradients.param_shift.html).
@@ -65,7 +71,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## pennylane-adam-optimizer
 
-[7] PennyLane developers, “AdamOptimizer,” *PennyLane Documentation*. Accessed: Nov. 27, 2026. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.AdamOptimizer.html
+Supplementary reading (not cited in report prose): PennyLane developers, “AdamOptimizer,” *PennyLane Documentation*. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.AdamOptimizer.html. [Accessed: Nov. 27, 2026].
 
 - **Type/version:** Official API and implementation, observed PennyLane 0.45.1. No page publication date or DOI asserted.
 - **Public full text:** [Adam API](https://docs.pennylane.ai/en/stable/code/api/pennylane.AdamOptimizer.html), [Adam source](https://docs.pennylane.ai/en/stable/_modules/pennylane/optimize/adam.html), and [inherited gradient-descent source](https://docs.pennylane.ai/en/stable/_modules/pennylane/optimize/gradient_descent.html).
@@ -75,7 +81,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## pennylane-measurements
 
-[8] PennyLane developers, “Measurements,” *PennyLane Documentation*. Accessed: Nov. 22, 2026. [Online]. Available: https://docs.pennylane.ai/en/stable/introduction/measurements.html
+Supplementary reading (not cited in report prose): PennyLane developers, “Measurements,” *PennyLane Documentation*. [Online]. Available: https://docs.pennylane.ai/en/stable/introduction/measurements.html. [Accessed: Nov. 22, 2026].
 
 - **Type/version:** Official guide, observed PennyLane 0.45.1; title and URL checked. No publication date or DOI asserted. Key reused from the ML evaluation draft for the same page.
 - **Public full text:** [Measurements](https://docs.pennylane.ai/en/stable/introduction/measurements.html).
@@ -84,7 +90,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## arrazola2021-noisy-circuits
 
-[9] J. M. Arrazola, “Noisy circuits,” *PennyLane Demos*, Feb. 21, 2021, updated Jun. 19, 2026. Accessed: Nov. 22, 2026. [Online]. Available: https://pennylane.ai/demos/tutorial_noisy_circuits/
+Supplementary reading (not cited in report prose): J. M. Arrazola, “Noisy circuits,” *PennyLane Demos*, Feb. 21, 2021, updated Jun. 19, 2026. [Online]. Available: https://pennylane.ai/demos/tutorial_noisy_circuits/. [Accessed: Nov. 22, 2026].
 
 - **Type/metadata:** Official tutorial; author, title, publication/update dates, and URL checked on the page. No DOI asserted. Key reused from the ML evaluation draft.
 - **Public full text:** [Noisy circuits](https://pennylane.ai/demos/tutorial_noisy_circuits/).
@@ -94,7 +100,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## pennylane-default-mixed
 
-[10] PennyLane developers, “DefaultMixed,” *PennyLane Documentation*. Accessed: Nov. 22, 2026. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.devices.DefaultMixed.html
+Supplementary reading (not cited in report prose): PennyLane developers, “DefaultMixed,” *PennyLane Documentation*. [Online]. Available: https://docs.pennylane.ai/en/stable/code/api/pennylane.devices.DefaultMixed.html. [Accessed: Nov. 22, 2026].
 
 - **Type/version:** Official API, observed PennyLane 0.45.1; class identity and URL checked. No publication date or DOI asserted. Key reused from the ML evaluation draft.
 - **Public full text:** [DefaultMixed](https://docs.pennylane.ai/en/stable/code/api/pennylane.devices.DefaultMixed.html).
@@ -104,7 +110,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## cai2023-quantum-error-mitigation
 
-[11] Z. Cai et al., “Quantum error mitigation,” *Reviews of Modern Physics*, vol. 95, no. 4, Art. no. 045005, Dec. 2023, doi: [10.1103/RevModPhys.95.045005](https://doi.org/10.1103/RevModPhys.95.045005).
+[7] Z. Cai *et al.*, “Quantum error mitigation,” *Reviews of Modern Physics*, vol. 95, no. 4, Art. no. 045005, Dec. 2023, doi: [10.1103/RevModPhys.95.045005](https://doi.org/10.1103/RevModPhys.95.045005). [Online]. Available: [open full text](https://arxiv.org/pdf/2210.00921v3).
 
 - **Verified metadata:** Title, authors, journal, volume, issue, article number, publication date (Dec. 13, 2023), and DOI checked on the [APS publication record](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.95.045005). Full author list: Zhenyu Cai, Ryan Babbush, Simon C. Benjamin, Suguru Endo, William J. Huggins, Ying Li, Jarrod R. McClean, and Thomas E. O'Brien.
 - **Version read:** Supplied `error-mitigation.pdf` is the 43-page author manuscript arXiv:2210.00921v3, revised Dec. 28, 2023; its title page carries a Jan. 1, 2024 document date. That internal date is not the journal's publication year. The manuscript and journal article represent the same review publication and are not counted as separate evidence.

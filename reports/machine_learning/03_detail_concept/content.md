@@ -1,4 +1,4 @@
-This chapter first explains the dataset and the meaning of its measurements, providing the foundation for the methods that follow. Understanding the observation unit and feature summaries helps interpret the representations and clustering results described later.
+This chapter first explains the dataset and the meaning of its measurements, providing the foundation for the methods that follow. Understanding the observation unit and feature summaries helps interpret the representations and clustering results described later. The chapter next presents the pipeline, its representations, clustering branches, and evaluation protocol.
 
 ### The WDBC dataset and its observation unit
 

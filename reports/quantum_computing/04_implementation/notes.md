@@ -185,3 +185,7 @@ DBI and resampling stability are excluded from the initial experimental output l
 | ZNE diagnostic | Frozen-vector subset, gate-only profile, preservation of folded gates, inverse-gate errors, extrapolation configuration, ideal reference, and complete diagnostic budget | One post-optimization proposal; compatibility and affordable counts remain to be established |
 
 The final experimental specification requires the loss, decoding, compilation target, noise probabilities, mitigation controls, and resource caps to be agreed together. Until those decisions are fixed, this proposal remains conditional; it establishes neither a preferred optimizer nor an observed mitigation benefit.
+
+# Architecture verification
+
+Checked local QCluster-Lab commit `f407cfb5a5178d84699b91551176b463d6afc704` on Dec. 3, 2026: `src/quantum_clustering/`, `app/backend/qcluster_api/app.py`, `app/backend/README.md`, `app/frontend/package.json` and `app/frontend/src/api/index.ts`. The frontend's `createApiClient` returns a fixture client; live connection is not asserted. Notebook and configuration paths are relative to the separate development repository.

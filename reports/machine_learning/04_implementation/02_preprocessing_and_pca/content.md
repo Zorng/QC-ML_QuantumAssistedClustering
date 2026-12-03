@@ -21,9 +21,11 @@ The synthetic data use two abstract numeric features, rather than measurements f
 
 The shift tests centering, the rotation makes the leading direction non-aligned with the feature axes, and the unequal distances along $v$ and $w$ create unequal raw variances. This controlled fixture makes agreement easier to inspect before using WDBC. Scaling changes the covariance, so the post-scaling reference is computed separately for each setting.
 
+The two-feature configuration was selected to keep the operator and measured reconstruction inspectable. Its nine-qubit ideal simulator checks whether the measured direction approximates the matched classical direction and records resources for that circuit. Because covariance and controlled operators are constructed classically and the measured direction is reconstructed before classical score projection, this experiment does not measure end-to-end efficiency or scaling with feature dimension. More cases alone would still leave a two-feature covariance of the same dimensions.
+
 ### Representation agreement
 
-All 12 rerun attempts completed. Table X reports the classical optimal variance ratio and the mean variance ratio captured by the measured quantum-assisted direction for the two WDBC settings. Each mean uses three sampling seeds for the same 64 cases. The standard deviation is descriptive, not a confidence interval or evidence about different datasets.
+All 12 rerun attempts completed. Table X reports the classical optimal variance ratio and the mean variance ratio captured by the measured quantum-assisted direction for the two WDBC settings. The roughly 67% values describe variance among the two selected features after the stated scaling, not variance among all 30 WDBC features. The classical and quantum-assisted methods use the same two-feature fitted data; the separate 30-feature classical path answers a different question. Each mean uses three sampling seeds for the same 64 cases. The standard deviation is descriptive, not a confidence interval or evidence about different datasets.
 
 **Table X. Variance captured by one direction on the selected two-feature WDBC subset.**
 

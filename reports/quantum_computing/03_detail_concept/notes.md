@@ -5,3 +5,6 @@
 - Table X is a placeholder for final report numbering. The row-level provenance, original ID strings, and implementation feature names should be checked against the actual dataset and development version during final assembly. Labels remain separate and evaluation-only for clustering.
 
 - Figure X uses the supplied, unaltered `03_figures/benign-vs-malignant.jpg`, corresponding to Fig. 3 in Sizilio *et al.* [[2]](ref.md#sizilio2012-fna-fuzzy). [Publisher full-size image](https://media.springernature.com/full/springer-static/image/art%3A10.1186%2F1475-925X-11-83/MediaObjects/12938_2011_Article_597_Fig3_HTML.jpg); publisher article and CC BY 2.0 rights were checked Dec. 2, 2026 in the research environment. Cambodia access was not tested. The figure is contextual; its panels are not linked to specific WDBC rows.
+
+
+Assembly order after the dataset foundation: `02_pipeline_overview/`, `03_preprocessing_and_representation/`, `04_graph_and_clustering/`, `05_optimization_and_evaluation/`.

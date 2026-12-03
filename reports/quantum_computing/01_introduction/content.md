@@ -12,6 +12,8 @@ The project must determine whether a quantum-assisted pipeline can produce meani
 
 Classical principal component analysis (PCA) reduces the number of feature dimensions by projecting data onto directions of high variation. Quantum PCA approaches seek related spectral information using quantum states. The method proposed by Lloyd, Mohseni, and Rebentrost assumes access to copies of a quantum state and produces information about its principal directions in quantum form [[2]](ref.md#lloyd2014-qpca). Applying such ideas to classical data also requires accounting for state preparation and obtaining usable classical coordinates for graph construction. A phase-estimation circuit alone does not complete that pipeline, and the costs of preparation, measurement, and reconstruction may be substantial.
 
+The motivation is that a quantum state can represent a feature space of dimension $d$ using $\lceil\log_2 d\rceil$ feature qubits after padding to a power of two, and quantum spectral methods can exploit suitable access to that state [[2]](ref.md#lloyd2014-qpca). This compact register alone does not make a classical-data pipeline efficient: loading, controlled operations, required precision, and classical readout must also be counted. A fair test compares the complete task against an appropriate efficient classical PCA method, including producing the coordinates needed by the graph. The present two-feature simulation checks the method and its accuracy under a fixed budget; it does not measure a scaling advantage.
+
 QAOA results also depend on circuit depth, parameter optimization, and measurement. A finite number of measurements introduces sampling variability even in an ideal simulator; simulated gate or readout noise is a separate effect. Optimizing an expected cost does not guarantee a globally optimal assignment, and the measured assignment returned by a selection policy has its own cost. Simulation results must be identified as such and cannot be presented as measurements from quantum hardware.
 
 ## Project Goal
@@ -29,7 +31,7 @@ Table X. Project objectives and expected outputs
 | Objective | Expected output |
 | --- | --- |
 | Formulate the similarity-graph objective as QUBO and Ising representations. | Equivalent objective costs verified on small assignments. |
-| Compare classical and quantum PCA on common data. | Comparison of projected representations and accuracy, with inputs, outputs, precision, preparation, readout, and resource costs documented. |
+| Compare classical and quantum PCA on common data. | Matched representation and accuracy checks, with preparation, precision, readout and resource costs documented; scalability remains a separate question. |
 | Evaluate QAOA with literature-informed classical optimizers. | Optimizer comparisons recording expected cost, returned assignment cost, sampling, and resource budgets. |
 | Assess clustering against K-Means and spectral clustering baselines and study simulation conditions. | Comparisons under shared evaluation conditions, including ideal finite-shot and parameterized noisy simulations. |
 | Provide an interactive and reproducible experiment workflow. | Application controls and result views, with traceable experimental exports. |

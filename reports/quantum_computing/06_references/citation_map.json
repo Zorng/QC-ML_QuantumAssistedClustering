@@ -1,0 +1,234 @@
+{
+  "assembly_order": [
+    "01_introduction/content.md",
+    "02_literature_review/content.md",
+    "02_literature_review/01_preprocessing_and_pca/content.md",
+    "02_literature_review/02_clustering_and_similarity_graphs/content.md",
+    "02_literature_review/03_clustering_and_qaoa/content.md",
+    "02_literature_review/04_optimizers_and_noise/content.md",
+    "02_literature_review/05_evaluation_and_experimental_design/content.md",
+    "03_detail_concept/content.md",
+    "03_detail_concept/02_pipeline_overview/content.md",
+    "03_detail_concept/03_preprocessing_and_representation/content.md",
+    "03_detail_concept/04_graph_and_clustering/content.md",
+    "03_detail_concept/05_optimization_and_evaluation/content.md",
+    "04_implementation/content.md",
+    "04_implementation/01_optimizer_and_noise_results/content.md",
+    "04_implementation/02_preprocessing_and_pca/content.md",
+    "05_conclusion/content.md",
+    "07_appendix/content.md"
+  ],
+  "mappings": [
+    {
+      "source_path": "01_introduction/content.md",
+      "reference_path": "01_introduction/ref.md",
+      "key": "farhi2014-qaoa",
+      "local_number": 1,
+      "final_number": 1
+    },
+    {
+      "source_path": "01_introduction/content.md",
+      "reference_path": "01_introduction/ref.md",
+      "key": "lloyd2014-qpca",
+      "local_number": 2,
+      "final_number": 2
+    },
+    {
+      "source_path": "02_literature_review/01_preprocessing_and_pca/content.md",
+      "reference_path": "02_literature_review/01_preprocessing_and_pca/ref.md",
+      "key": "jolliffe2016",
+      "local_number": 1,
+      "final_number": 3
+    },
+    {
+      "source_path": "02_literature_review/01_preprocessing_and_pca/content.md",
+      "reference_path": "02_literature_review/01_preprocessing_and_pca/ref.md",
+      "key": "lloyd2014-qpca",
+      "local_number": 2,
+      "final_number": 2
+    },
+    {
+      "source_path": "02_literature_review/01_preprocessing_and_pca/content.md",
+      "reference_path": "02_literature_review/01_preprocessing_and_pca/ref.md",
+      "key": "cleve1998-quantum-algorithms",
+      "local_number": 3,
+      "final_number": 4
+    },
+    {
+      "source_path": "02_literature_review/02_clustering_and_similarity_graphs/content.md",
+      "reference_path": "02_literature_review/02_clustering_and_similarity_graphs/ref.md",
+      "key": "arthur2007-kmeanspp",
+      "local_number": 1,
+      "final_number": 5
+    },
+    {
+      "source_path": "02_literature_review/02_clustering_and_similarity_graphs/content.md",
+      "reference_path": "02_literature_review/02_clustering_and_similarity_graphs/ref.md",
+      "key": "vonluxburg2007-spectral-tutorial",
+      "local_number": 2,
+      "final_number": 6
+    },
+    {
+      "source_path": "02_literature_review/02_clustering_and_similarity_graphs/content.md",
+      "reference_path": "02_literature_review/02_clustering_and_similarity_graphs/ref.md",
+      "key": "ng2001-spectral-clustering",
+      "local_number": 3,
+      "final_number": 7
+    },
+    {
+      "source_path": "02_literature_review/03_clustering_and_qaoa/content.md",
+      "reference_path": "02_literature_review/03_clustering_and_qaoa/ref.md",
+      "key": "lucas2014-ising",
+      "local_number": 1,
+      "final_number": 8
+    },
+    {
+      "source_path": "02_literature_review/03_clustering_and_qaoa/content.md",
+      "reference_path": "02_literature_review/03_clustering_and_qaoa/ref.md",
+      "key": "otterbach2017-unsupervised",
+      "local_number": 2,
+      "final_number": 9
+    },
+    {
+      "source_path": "02_literature_review/03_clustering_and_qaoa/content.md",
+      "reference_path": "02_literature_review/03_clustering_and_qaoa/ref.md",
+      "key": "farhi2014-qaoa",
+      "local_number": 3,
+      "final_number": 1
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "farhi2014-qaoa",
+      "local_number": 1,
+      "final_number": 1
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "pellowjarman2024-qaoa-optimizers-noise",
+      "local_number": 2,
+      "final_number": 10
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "scipy-cobyla",
+      "local_number": 3,
+      "final_number": 11
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "spall1992-spsa",
+      "local_number": 4,
+      "final_number": 12
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "kingma2015-adam",
+      "local_number": 5,
+      "final_number": 13
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "schuld2019-analytic-gradients",
+      "local_number": 6,
+      "final_number": 14
+    },
+    {
+      "source_path": "02_literature_review/04_optimizers_and_noise/content.md",
+      "reference_path": "02_literature_review/04_optimizers_and_noise/ref.md",
+      "key": "cai2023-quantum-error-mitigation",
+      "local_number": 7,
+      "final_number": 15
+    },
+    {
+      "source_path": "02_literature_review/05_evaluation_and_experimental_design/content.md",
+      "reference_path": "02_literature_review/05_evaluation_and_experimental_design/ref.md",
+      "key": "scikit-learn-clustering-evaluation",
+      "local_number": 1,
+      "final_number": 16
+    },
+    {
+      "source_path": "03_detail_concept/content.md",
+      "reference_path": "03_detail_concept/ref.md",
+      "key": "wolberg1993",
+      "local_number": 1,
+      "final_number": 17
+    },
+    {
+      "source_path": "03_detail_concept/content.md",
+      "reference_path": "03_detail_concept/ref.md",
+      "key": "sizilio2012-fna-fuzzy",
+      "local_number": 2,
+      "final_number": 18
+    },
+    {
+      "source_path": "03_detail_concept/03_preprocessing_and_representation/content.md",
+      "reference_path": "03_detail_concept/03_preprocessing_and_representation/ref.md",
+      "key": "cleve1998-quantum-algorithms",
+      "local_number": 1,
+      "final_number": 4
+    },
+    {
+      "source_path": "03_detail_concept/03_preprocessing_and_representation/content.md",
+      "reference_path": "03_detail_concept/03_preprocessing_and_representation/ref.md",
+      "key": "lloyd2014-qpca",
+      "local_number": 2,
+      "final_number": 2
+    },
+    {
+      "source_path": "03_detail_concept/04_graph_and_clustering/content.md",
+      "reference_path": "03_detail_concept/04_graph_and_clustering/ref.md",
+      "key": "ng2001-spectral-clustering",
+      "local_number": 1,
+      "final_number": 7
+    },
+    {
+      "source_path": "03_detail_concept/04_graph_and_clustering/content.md",
+      "reference_path": "03_detail_concept/04_graph_and_clustering/ref.md",
+      "key": "farhi2014-qaoa",
+      "local_number": 2,
+      "final_number": 1
+    },
+    {
+      "source_path": "03_detail_concept/05_optimization_and_evaluation/content.md",
+      "reference_path": "03_detail_concept/05_optimization_and_evaluation/ref.md",
+      "key": "scipy-cobyla",
+      "local_number": 1,
+      "final_number": 11
+    },
+    {
+      "source_path": "03_detail_concept/05_optimization_and_evaluation/content.md",
+      "reference_path": "03_detail_concept/05_optimization_and_evaluation/ref.md",
+      "key": "spall1992-spsa",
+      "local_number": 2,
+      "final_number": 12
+    },
+    {
+      "source_path": "03_detail_concept/05_optimization_and_evaluation/content.md",
+      "reference_path": "03_detail_concept/05_optimization_and_evaluation/ref.md",
+      "key": "kingma2015-adam",
+      "local_number": 3,
+      "final_number": 13
+    },
+    {
+      "source_path": "03_detail_concept/05_optimization_and_evaluation/content.md",
+      "reference_path": "03_detail_concept/05_optimization_and_evaluation/ref.md",
+      "key": "schuld2019-analytic-gradients",
+      "local_number": 4,
+      "final_number": 14
+    },
+    {
+      "source_path": "03_detail_concept/05_optimization_and_evaluation/content.md",
+      "reference_path": "03_detail_concept/05_optimization_and_evaluation/ref.md",
+      "key": "scikit-learn-clustering-evaluation",
+      "local_number": 5,
+      "final_number": 16
+    }
+  ],
+  "source_count": 18
+}

@@ -92,3 +92,7 @@ A fixed-circuit diagnostic would keep parameters and the compiled gate sequence 
 | Optimizers and noise | Main output list, common IDs, runtime boundary, objective/shot budgets, stopping rules, compilation target, execution modes, and diagnostic costs | Silhouette, external ARI, runtime, and deferred DBI/resampling scope aligned with the QC proposal; remaining numerical and execution choices are open. |
 
 The main output list and runtime boundary are aligned with the QC optimizer/noise proposal. Dataset metadata, preprocessing, task/decoding conventions, feasible repetition counts, and execution settings still need final agreement. Different subsets of the breast cancer dataset provide limited within-dataset evidence, not independent-dataset validation. No algorithms, benchmarks, or project performance results are presented.
+
+# Architecture verification
+
+Checked local QCluster-Lab commit `f407cfb5a5178d84699b91551176b463d6afc704` on Dec. 3, 2026: `src/quantum_clustering/`, `app/backend/qcluster_api/app.py`, `app/backend/README.md`, `app/frontend/package.json` and `app/frontend/src/api/index.ts`. The frontend's `createApiClient` returns a fixture client; live connection is not asserted. Notebook and configuration paths are relative to the separate development repository.

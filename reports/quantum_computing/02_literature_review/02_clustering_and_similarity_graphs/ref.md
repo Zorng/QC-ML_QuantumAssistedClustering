@@ -8,7 +8,7 @@ Access and evidence: Introduction and Sec. 2.2, PDF pp. 1–3. [Metadata record]
 
 ### vonluxburg2007-spectral-tutorial
 
-[2] U. von Luxburg, “A tutorial on spectral clustering,” arXiv:0711.0189v1, 2007, doi: [10.48550/arXiv.0711.0189](https://doi.org/10.48550/arXiv.0711.0189).
+[2] U. von Luxburg, “A tutorial on spectral clustering,” arXiv:0711.0189v1, 2007, doi: [10.48550/arXiv.0711.0189](https://doi.org/10.48550/arXiv.0711.0189). [Online]. Available: [open full text](https://arxiv.org/pdf/0711.0189v1).
 
 Access and evidence: [Open preprint](https://arxiv.org/html/0711.0189v1), Secs. 2–3; [arXiv metadata](https://arxiv.org/abs/0711.0189). This is a tutorial; the entry cites the preprint version. Full text retrieved Nov. 27, 2026; access from Cambodia was not tested.
 

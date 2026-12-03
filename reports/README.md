@@ -113,3 +113,8 @@ Sources may be reused between reports where topics overlap, but each report must
 Each contains `content.md`, `notes.md`, `ref.md`, and `02_figures/`. The figure prefix refers to report section 2, not the topic number. Topic files are the source material for their respective subsections; section-level files remain available for the assembled review, synthesis, and consolidated references.
 
 Link topic figures relatively, for example `02_figures/similarity_graph.png`. When assembling prose into the section-level `content.md`, update the link to include the topic directory. Figures can remain in their original topic folders. Use stable citation keys to track references, deduplicate by verified publication identity, and assign final citation and figure numbers during assembly. Assembly is manual; no automatic report builder is implemented.
+
+
+## Pipeline-based methods and implementation
+
+For each report, section `03_detail_concept/` starts with the dataset foundation in its parent content. Assemble the topic folders in order: `02_pipeline_overview/`, `03_preprocessing_and_representation/`, `04_graph_and_clustering/`, and `05_optimization_and_evaluation/`. Their `03_figures/` directories use the chapter prefix. Section `04_implementation/content.md` introduces the software architecture and technology stack; its existing result topics follow. Final section numbering and internal references are assigned during assembly.

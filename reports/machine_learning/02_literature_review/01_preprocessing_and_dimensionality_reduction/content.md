@@ -54,7 +54,7 @@ A transform fitted on a small subsample can differ from one fitted on the full u
 
 ### Preprocessing decisions and remaining choices
 
-The implemented loader rejects missing or nonfinite measurements, keeps case identifiers separate from diagnosis, and records ordered features. The scaler supports z-score and centered-range scaling, drops constant fit columns, and records the fitted parameters. Classical PCA records its fit population, components, variances, and numerical-rank tolerance. The comparison uses the same fit cases and two original features for both methods; a scaled unreduced baseline remains useful in other studies. The detailed implementation and measured representation study are described in the [methods](../../03_detail_concept/01_preprocessing_and_pca/content.md) and [implementation](../../04_implementation/02_preprocessing_and_pca/content.md) sections.
+The implemented loader rejects missing or nonfinite measurements, keeps case identifiers separate from diagnosis, and records ordered features. The scaler supports z-score and centered-range scaling, drops constant fit columns, and records the fitted parameters. Classical PCA records its fit population, components, variances, and numerical-rank tolerance. The comparison uses the same fit cases and two original features for both methods; a scaled unreduced baseline remains useful in other studies. The detailed implementation and measured representation study are described in the [methods](../../03_detail_concept/03_preprocessing_and_representation/content.md) and [implementation](../../04_implementation/02_preprocessing_and_pca/content.md) sections.
 
 ### Open questions
 
