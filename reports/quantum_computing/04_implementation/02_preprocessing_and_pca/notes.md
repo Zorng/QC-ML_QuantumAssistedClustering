@@ -1,0 +1,31 @@
+# PCA comparison evidence and provenance
+
+- Study comparison ID: `45bbc1f2-7629-4cd3-814c-dff2080369e2`. Dataset source: UCI WDBC `wdbc.data`, SHA-256 `d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a`; synthetic source: deterministic four-point fixture, SHA-256 `45782c3daa88e0f2dd0bda31e628624907bc74c7f339e1abe5e8943ef60dcde6` of its numerical array bytes.
+- Configuration `configs/pca_comparison.json`, SHA-256 `fe342c7fabc35a6cce38ba02971701f783eb38fe5797554e6e494ace15166044`: WDBC subset size 64, subset seed 42; `mean_radius`, `mean_texture`; z-score or centered range; $k=1$; phase bits 8; 8,192 shots per setting; quantum seeds 7, 42, 101.
+- Source archive extracted using `git archive 054030e4cc9f4fe71e7775b3a1c1cf955c808cf3`; archive stream SHA-256 `6415c459a0d4946c9d33bd48c24f5d37314affb1884eabc61706ed369704cdf8`. A fresh notebook kernel was explicitly checked to import the PCA comparison module from the extracted archive. The copied UCI file was the only data input. The archive has no `.git`; emitted records preserve `commit=null`, `dirty=null`, with reason `git metadata unavailable`. The archive origin is independently recorded here; do not represent those embedded null values as a clean checkout. This rerun is distinct from the earlier saved dirty-tree comparison.
+- Runtime environment: Python 3.13.13, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, Qiskit 2.3.1, Matplotlib 3.11.2. Quantum execution was ideal Qiskit Statevector simulation, not hardware. Memory was not measured.
+- Retained [per-attempt data](evidence/attempts.csv) SHA-256 `f4fd5d36e61ef4366585691dc749aa7c037cd0ee43fd9357c617d387e5cdadb2`; [summaries](evidence/summaries.csv) SHA-256 `e804b5286292111a98a0d67849ec0577e46ab16306f9448ed7d969237a4337dd`. Figure X `04_figures/pca_comparison.png` SHA-256 `583c901fc621042576b8794c107ce1318544bfbec4bd7211059f0cead998c888` was redrawn from the retained rerun attempt data using the plotting script below. The original full `comparison.json` SHA-256 `87a7f57fc8e129706ac9622a846a84a8706c44db3fcf69fcbb8a9c1dab35d0b2`; its large histograms and fitted records were not copied into the report. Timings from this local rerun are not hardware timings or speedup evidence.
+- WDBC selected IDs in source order: `844359, 852631, 852781, 853401, 85382601, 85638502, 85713702, 859711, 859983, 861103, 8611161, 861598, 862028, 86208, 862548, 862980, 862989, 864496, 866203, 869218, 871149, 8712064, 87127, 8712729, 872113, 875938, 87880, 8810955, 8812816, 8812877, 88143502, 88147202, 88206102, 883270, 884948, 8910721, 8910996, 8911230, 8912055, 8912284, 891936, 892438, 89864002, 898690, 899987, 9010872, 9011495, 9012315, 901288, 9013838, 902976, 903011, 90312, 90769602, 908194, 9112712, 911320502, 9113778, 9113846, 916838, 922577, 923465, 925277, 926682`. Synthetic IDs: `a, b, c, d`. Labels were not used for selection or PCA.
+
+| Dataset | Scaling | Study ID | Seed | Run ID | Status | Shots | Projector distance | Measured captured variance |
+| --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
+| synthetic | zscore | `e25b8f15-9280-4a3b-a182-9eaf35d91885` | 7 | `c7cc6654-5851-4c5b-94f8-a2db32c2d7ff` | completed | 32768 | 0.010095207 | 0.690060213 |
+| synthetic | zscore | `e25b8f15-9280-4a3b-a182-9eaf35d91885` | 42 | `6412a60b-8e2f-4a08-867d-df1ad761af0a` | completed | 32768 | 0.000965201 | 0.690079407 |
+| synthetic | zscore | `e25b8f15-9280-4a3b-a182-9eaf35d91885` | 101 | `6be54f41-1b80-41c2-a306-66b7c535bf3d` | completed | 32768 | 0.004719210 | 0.690075351 |
+| synthetic | range | `94a3a64a-f858-4dae-a580-66cc45b1e1ea` | 7 | `cc739bf4-4a17-4deb-bb0c-f383536c43ca` | completed | 32768 | 0.015116333 | 0.700817570 |
+| synthetic | range | `94a3a64a-f858-4dae-a580-66cc45b1e1ea` | 42 | `01fddf0e-ce31-420d-8c9d-81f05c02f3c2` | completed | 32768 | 0.003677649 | 0.700860752 |
+| synthetic | range | `94a3a64a-f858-4dae-a580-66cc45b1e1ea` | 101 | `a2e9767c-be60-4c8e-b6db-05a9ccdbe9fc` | completed | 32768 | 0.024281579 | 0.700745040 |
+| wdbc | zscore | `09030dd2-4822-4eb3-bb96-b8aedc3a7121` | 7 | `b647204a-fd52-41cc-9fe6-c13f19a690eb` | completed | 32768 | 0.000772372 | 0.674452038 |
+| wdbc | zscore | `09030dd2-4822-4eb3-bb96-b8aedc3a7121` | 42 | `c08f11f8-20fb-46a5-bc54-b050f9d51a63` | completed | 32768 | 0.003647850 | 0.674449820 |
+| wdbc | zscore | `09030dd2-4822-4eb3-bb96-b8aedc3a7121` | 101 | `0f5ad70a-4a75-4588-a6c5-9da36147ee9f` | completed | 32768 | 0.016623055 | 0.674403936 |
+| wdbc | range | `2bf6d4b1-b792-442b-bd5e-444ef4434f86` | 7 | `21c3e21e-4066-4647-9c36-1aa4d171bc21` | completed | 32768 | 0.010877677 | 0.674703004 |
+| wdbc | range | `2bf6d4b1-b792-442b-bd5e-444ef4434f86` | 42 | `fc619629-f325-494c-b3c3-eff55c1d4aef` | completed | 32768 | 0.007456889 | 0.674713963 |
+| wdbc | range | `2bf6d4b1-b792-442b-bd5e-444ef4434f86` | 101 | `0a7903b8-f8d7-4881-beab-2004ad1a11e4` | completed | 32768 | 0.018116612 | 0.674666332 |
+
+Synthetic fixture: $a=(3,-2)$, $v=(\cos(0.29),\sin(0.29))$, $w=(-\sin(0.29),\cos(0.29))$; four rows are $a+2v$, $a-2v$, $a+w$, and $a-w$.
+
+Reproduction: extract `git archive 054030e4cc9f4fe71e7775b3a1c1cf955c808cf3` into a temporary directory, place the verified WDBC file under `data/raw/`, set `PYTHONPATH` to the archive `src`, and execute `notebooks/05_pca_comparison.ipynb` in a fresh kernel with the listed versions. The execution asserted that the imported `quantum_clustering.pca_comparison` module came from the archive. The archive does not include `.git`, hence the recorded null commit and dirty fields; the commit and archive hash were checked externally.
+
+Example execution from the extracted archive root, using the isolated environment and leaving the tracked notebook unchanged: `PYTHONPATH="$PWD/src" /path/to/.venv/bin/python -c 'import nbformat; from nbclient import NotebookClient; p="notebooks/05_pca_comparison.ipynb"; n=nbformat.read(p, as_version=4); NotebookClient(n, timeout=600, kernel_name="python3").execute(cwd=".")'`. Select the matching environment kernel and verify the imported module path before trusting a rerun.
+
+The comparison figure is regenerated from retained `evidence/attempts.csv` with `python evidence/render_pca_bars.py` (Matplotlib required); bars use successful-run means and the lower dots show each seed. It is a grouped comparison, not a histogram of a population.
