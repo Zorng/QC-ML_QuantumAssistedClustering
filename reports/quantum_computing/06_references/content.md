@@ -22,7 +22,7 @@
 
 [11] SciPy developers, “minimize(method='COBYLA'),” *SciPy Documentation*. [Online]. Available: https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyla.html. [Accessed: Nov. 22, 2026].
 
-[12] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
+[12] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
 
 [13] D. P. Kingma and J. L. Ba, “Adam: A method for stochastic optimization,” in *Proc. 3rd Int. Conf. Learn. Represent. (ICLR)*, San Diego, CA, USA, 2015. [Online]. Available: https://arxiv.org/abs/1412.6980.
 
@@ -35,3 +35,5 @@
 [17] UCI Machine Learning Repository, “Breast cancer Wisconsin (diagnostic)” [Dataset], 1993, doi: [10.24432/C5DW2B](https://doi.org/10.24432/C5DW2B). [Online]. Available: [UCI dataset record](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic). [Accessed: Dec. 2, 2026].
 
 [18] G. R. M. A. Sizilio, C. R. M. Leite, A. M. G. Guerreiro, and A. D. Dória Neto, “Fuzzy method for pre-diagnosis of breast cancer from the Fine Needle Aspirate analysis,” *BioMedical Engineering OnLine*, vol. 11, Art. no. 83, 2012, doi: [10.1186/1475-925X-11-83](https://doi.org/10.1186/1475-925X-11-83). [Online]. Available: [open full text](https://link.springer.com/article/10.1186/1475-925X-11-83). [Accessed: Dec. 2, 2026].
+
+[19] “Chapter 5 Quantum Error and Noise,” course lecture slides, n.d., class-provided material.

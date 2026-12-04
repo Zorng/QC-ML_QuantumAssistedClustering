@@ -8,7 +8,7 @@
 
 ## spall1992-spsa
 
-[2] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
+[2] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
 
 - Open full text and supporting locations are documented in the [literature review's source verification](../../02_literature_review/04_optimizers_and_noise/ref.md#spall1992-spsa). The [author's open overview](https://www.jhuapl.edu/SPSA/PDF-SPSA/Spall_An_Overview.PDF), accessed Dec. 2, 2026, independently confirms the paired objective measurements and gain schedules.
 

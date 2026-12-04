@@ -31,7 +31,7 @@ The exact expectation in the table averages all possible outcomes at the returne
 
 ## Frozen-angle finite-shot and noise comparison
 
-We first used a four-qubit synthetic fixture and then replayed the eight-qubit WDBC circuit from seed 4801, repeat 1, with the angles returned by finite-shot COBYLA. We held the inputs, graph, objective, depth, and angles fixed. In each case, the ideal, gate-only, and readout-only conditions used three paired measurement seeds with 1,024 shots per attempt. Gate noise used the synthetic Pauli channels. Readout noise used the directional probabilities from the teacher's `ibm_boston` calibration screenshot. Zero-noise tests agreed with the ideal probabilities to absolute tolerance $10^{-10}$.
+We first used a four-qubit synthetic fixture and then replayed the eight-qubit WDBC circuit from seed 4801, repeat 1, with the angles returned by finite-shot COBYLA. We held the inputs, graph, objective, depth, and angles fixed. In each case, the ideal, gate-only, and readout-only conditions used three paired measurement seeds with 1,024 shots per attempt. Gate noise used the synthetic Pauli channels. Readout noise used the directional probabilities from the IBM Quantum calibration snapshot reproduced in Appendix A. Zero-noise tests agreed with the ideal probabilities to absolute tolerance $10^{-10}$.
 
 **Table X. Frozen-angle cost and sampling variation. The sampled column gives the mean and sample standard deviation (SD) across three batches.**
 

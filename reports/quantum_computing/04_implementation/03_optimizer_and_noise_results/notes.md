@@ -61,3 +61,5 @@ Artifact paths below are relative to the QCluster-Lab root.
 ## Zero-noise extrapolation follow-up
 
 The verification summary is recorded in the development repository's `docs/zne_protocol.md`, introduced at commit `c6739ad470e0a7ac4ce9596f9861c2954525c918`, and specifies 30 paired seeds, equal total shot budgets, frozen angles, synthetic gate noise and no readout noise. The WDBC replay used source run `run-8a9d4145973f4621be69fc8f3cd2ce27`. The original follow-up study artifacts and study identifier were not available in this local checkout; the account above relies on the checked-in protocol's verification summary. Retain this limitation when incorporating the complete study evidence.
+
+The readout snapshot was supplied in course slides titled “Chapter 5 Quantum Error and Noise”; Appendix A reproduces the image and the eight transcribed pairs. The author, institution, slide date and exact readout-calibration timestamp are unavailable. All 16 values match the recorded noise configuration.

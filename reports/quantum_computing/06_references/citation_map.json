@@ -230,7 +230,14 @@
       "key": "scikit-learn-clustering-evaluation",
       "local_number": 5,
       "final_number": 16
+    },
+    {
+      "source_path": "07_appendix/content.md",
+      "reference_path": "07_appendix/ref.md",
+      "key": "course-ch5-quantum-error-noise",
+      "local_number": 1,
+      "final_number": 19
     }
   ],
-  "source_count": 18
+  "source_count": 19
 }

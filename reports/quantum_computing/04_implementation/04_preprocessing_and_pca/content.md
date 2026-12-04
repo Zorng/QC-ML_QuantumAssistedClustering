@@ -1,44 +1,36 @@
-The following representation study compares the implemented classical PCA with the two-feature quantum-assisted demonstration under matched inputs. It measures agreement of projected representations; it is not a graph-clustering or hardware experiment.
+This section compares classical and quantum-assisted PCA representations under matched inputs. An initial two-feature study checks the reconstruction on an inspectable case; the main study then uses all 30 WDBC features. Both studies evaluate representations in simulation, not clustering outcomes or quantum hardware performance.
 
-### Configuration and recorded evidence
+### Initial two-feature validation
 
-The study used a four-point synthetic fixture and a WDBC subset of 64 cases chosen without diagnoses using subset seed 42. The WDBC comparison selected the original `mean_radius` and `mean_texture` features. For each dataset, z-score and centered-range scaling were fitted once on the same selected cases and applied to both methods; each retained one direction. The quantum circuit used eight phase qubits and one target qubit, with 8,192 shots for phase discovery and 8,192 shots for each of the three tomography bases. Sampling seeds 7, 42, and 101 were tested for each setting: 12 attempts in total, each using 32,768 shots and eight simulated circuit executions.
+The initial study compared a controlled four-point synthetic dataset and a 64-sample WDBC subset using mean radius and mean texture. Both methods used the same z-score or centered-range preprocessing and retained one direction. All 12 quantum-assisted attempts completed, and the measured directions captured variance close to the classical directions in these small cases. This provided an initial reconstruction check before the full 30-feature study.
 
+### Full-feature comparison
 
-### Controlled synthetic fixture
+The main study fits one z-score transform to all 569 samples and 30 original features without using diagnoses. Classical PCA and the quantum-assisted method receive the same ordered, scaled input and retain either $k=2$ or $k=4$ directions. The classical method supplies a matched reference; the quantum-assisted method uses a classically constructed covariance and operator, simulated phase estimation and sampled tomography to reconstruct a subspace. The reconstructed basis describes that subspace and need not consist of individually ordered principal axes.
 
-The synthetic data use two abstract numeric features, rather than measurements from a patient. They are deterministic: with $\theta=0.29$ radians, $a=(3,-2)$, $v=(\cos\theta,\sin\theta)$, and the perpendicular direction $w=(-\sin\theta,\cos\theta)$, the four rows are $a+2v$, $a-2v$, $a+w$, and $a-w$. Table X gives their coordinates rounded to six decimal places; calculation used the unrounded values.
-
-**Table X. Synthetic two-feature fixture.**
-
-| Sample | Feature 1 | Feature 2 |
-| --- | ---: | ---: |
-| a | 4.916488 | -1.428096 |
-| b | 1.083512 | -2.571904 |
-| c | 2.714048 | -1.041756 |
-| d | 3.285952 | -2.958244 |
-
-The shift tests centering, the rotation makes the leading direction non-aligned with the feature axes, and the unequal distances along $v$ and $w$ create unequal raw variances. This controlled fixture makes agreement easier to inspect before using WDBC. Scaling changes the covariance, so the post-scaling reference is computed separately for each setting.
-
-The two-feature configuration was selected to keep the operator and measured reconstruction inspectable. Its nine-qubit ideal simulator checks whether the measured direction approximates the matched classical direction and records resources for that circuit. Because covariance and controlled operators are constructed classically and the measured direction is reconstructed before classical score projection, this experiment does not measure end-to-end efficiency or scaling with feature dimension. More cases alone would still leave a two-feature covariance of the same dimensions.
+For the full-feature simulation, 30 features are padded to 32 target states. The ideal structured simulator represents five target qubits and 12 phase qubits, or 17 in total. Each attempt uses 1,048,576 discovery shots followed by 243 tomography settings of 8,192 shots each: 3,039,232 simulated shots, including those rejected during postselection. The settings are sampled from the structured simulator; they are not compiled hardware circuit executions. Sampling seeds 7, 42 and 101 were run for each retained dimension, and all six attempts completed.
 
 ### Representation agreement
 
-All 12 rerun attempts completed. Table X reports the classical optimal variance ratio and the mean variance ratio captured by the measured quantum-assisted direction for the two WDBC settings. The roughly 67% values describe variance among the two selected features after the stated scaling, not variance among all 30 WDBC features. The classical and quantum-assisted methods use the same two-feature fitted data; the separate 30-feature classical path answers a different question. Each mean uses three sampling seeds for the same 64 cases. The standard deviation is descriptive, not a confidence interval or evidence about different datasets.
+Captured variance is calculated from the same scaled 30-feature covariance for both subspaces. To compare their orientation without depending on signs or rotations within a subspace, the projector distance is $\lVert VV^\mathsf{T}-\hat V\hat V^\mathsf{T}\rVert_F$, where $V$ and $\hat V$ contain orthonormal classical and measured directions. A value of zero indicates identical subspaces.
 
-**Table X. Variance captured by one direction on the selected two-feature WDBC subset.**
+Table X summarizes the results. The mean and population standard deviation (SD) describe three repeated measurement seeds on the same dataset; they are not confidence intervals or estimates of variation across datasets.
 
-| Scaling | Classical ratio | Measured-axis ratio, mean ± population SD | Completed / attempted |
-| --- | ---: | ---: | ---: |
-| Z-score | 0.674452 | 0.674435 ± 0.000022 | 3 / 3 |
-| Centered range | 0.674724 | 0.674694 ± 0.000020 | 3 / 3 |
+**Table X. Full-feature PCA representation agreement.**
 
-For unit classical direction $v$ and measured direction $\hat v$, captured variance is $\frac{v^\mathsf{T}Sv}{\operatorname{tr}(S)}$, using the same fitted covariance $S$. Figure X compares this quantity for both methods across all four settings. The shortfall is the classical ratio minus the measured ratio, expressed in percentage points. The lower panel also shows each of the three seeds; these are repeated measurements on the same data, not independent datasets. These results do not show that either scaling gives better clusters.
+| Retained directions | Classical captured variance | Measured captured variance, mean ± SD | Projector distance, mean ± SD | Completed / attempted |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 63.243% | 63.128% ± 0.007 percentage points | 0.08777 ± 0.00124 | 3 / 3 |
+| 4 | 79.239% | 78.971% ± 0.018 percentage points | 0.16670 ± 0.00196 | 3 / 3 |
 
-![Classical and quantum-assisted captured variance and per-seed shortfall](04_figures/pca_comparison.png)
+Figure X shows the same captured-variance comparison and the difference between the classical and measured ratios. The lower panel displays the mean shortfall and each sampling seed; its units are percentage points.
 
-**Figure X.** Captured variance and shortfall for the four dataset and scaling settings. Upper bars show the classical optimum and mean of three measured directions; lower bars show mean shortfall and dots show individual seeds. All 12 attempts completed.
+![Full-feature classical and quantum-assisted PCA variance and per-seed shortfall](04_figures/full_feature_pca.png)
 
-### Scope and resource interpretation
+**Figure X.** Captured variance for two and four retained directions. Upper bars compare classical PCA with the mean measured subspace; lower bars show mean shortfall and dots show individual seeds.
 
-The reported timing boundary includes shared scaler fitting and transformation once per method, then the relevant PCA fit and score transformation. Dataset loading, subset selection, comparison metrics, and export are outside that boundary. The quantum-assisted fit includes classical covariance and matrix-exponential construction, circuit compilation, ideal statevector simulation, and sampled reconstruction; its simulator time is not quantum hardware time. Across the recorded circuits, compilation to the simulator’s $u$ and CX basis at optimization level zero produced depth 97 and 84 CX gates per circuit; these counts are not hardware-routed resources. The study reports actual shots and simulated circuit executions but did not measure memory. It did not evaluate resulting graphs, clustering quality, or quantum speedup. Further evaluation across sample subsets, feature selections, and noisy conditions would be needed before broader conclusions.
+### Resource interpretation and limits
+
+For this full-feature run, the recorded classical pipeline time was about 0.0029–0.0030 s and the quantum-assisted simulator pipeline time about 0.1147–0.1246 s. Each figure includes the same recorded preparation time—dataset loading and one scaling fit—plus the corresponding PCA fit and score transformation. The preparation measurement is shared across seeds rather than repeated as an independent timing experiment. Metrics and export are outside this boundary. These short, environment-dependent measurements describe a classical simulator and are not hardware timing or evidence of scaling behavior.
+
+The full-feature phase-operator array occupied 64 MiB; peak process memory was not measured. Its 17-qubit structured-simulator accounting cannot be equated with the nine-qubit Qiskit circuit resources of the initial validation. Operator construction, sampling and reconstruction are classical computational work in this experiment. The results show representation agreement for one dataset and fixed settings, not a demonstrated quantum advantage or better clusters. A downstream clustering comparison has a separate protocol; its outcomes were not available for verification here.

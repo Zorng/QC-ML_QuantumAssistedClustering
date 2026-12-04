@@ -34,7 +34,7 @@ Local IEEE numbers follow first appearance in this topic's `content.md`. Source 
 
 ## spall1992-spsa
 
-[4] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
+[4] J. C. Spall, “Multivariate stochastic approximation using a simultaneous perturbation gradient approximation,” *IEEE Transactions on Automatic Control*, vol. 37, no. 3, pp. 332–341, Mar. 1992, doi: [10.1109/9.119632](https://doi.org/10.1109/9.119632). [Online]. Available: [open full text](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
 
 - **Verified metadata:** Author, title, journal, volume, issue, month/year, and page range checked in the supplied scanned PDF. The DOI resolves to IEEE document 119632; the publisher presents a JavaScript/robot-check page, so publisher full-text access is not claimed. Publication identity also matches the [author's institutional reference list](https://www.jhuapl.edu/spsa/Pages/References-List_Ref.htm).
 - **Public full text:** [Author/institution-hosted PDF](https://www.jhuapl.edu/spsa/pdf-spsa/spall_tac92.pdf).
