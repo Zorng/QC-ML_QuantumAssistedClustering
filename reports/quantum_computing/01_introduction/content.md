@@ -2,7 +2,7 @@ This chapter introduces the study of quantum-assisted clustering and the reasons
 
 ## Presentation of Project
 
-Quantum Assisted Clustering investigates how quantum computing techniques can contribute to a clustering pipeline. Clustering is an unsupervised machine learning task: it groups samples according to their features without using known class labels to form the groups. The core project studies two-group assignments using a similarity graph, in which each sample is a vertex and weighted connections express how similar pairs of samples are. This report examines the quantum representations, algorithms, experimental results, and resources of the clustering pipeline. The [dataset foundation](../03_detail_concept/content.md#the-wdbc-dataset-and-its-observation-unit) explains the case-level inputs used in this study.
+Quantum Assisted Clustering investigates how quantum computing techniques can contribute to a clustering pipeline. Clustering is an unsupervised machine learning task: it groups samples according to their features without using known class labels to form the groups. The core project studies two-group assignments using a similarity graph, in which each sample is a vertex and weighted connections express how similar pairs of samples are. This report examines the quantum representations, algorithms, experimental results, and resources of the clustering pipeline. The dataset foundation in Section III explains the case-level inputs used in this study.
 
 The planned quantum-assisted approach expresses a graph partition as a binary optimization problem. Its objective penalizes separating similar samples and adds a soft preference for balanced group sizes. This objective can be represented as a quadratic unconstrained binary optimization (QUBO) problem and mapped to an Ising cost Hamiltonian, whose low-energy states correspond to low-cost assignments. The Quantum Approximate Optimization Algorithm (QAOA) uses alternating parameterized quantum operations to search for approximate solutions, with classical computation used to select the parameters [[1]](ref.md#farhi2014-qaoa). A measured bit string represents a candidate grouping.
 
@@ -20,7 +20,15 @@ QAOA results also depend on circuit depth, parameter optimization, and measureme
 
 The goal is to develop and evaluate a reproducible experimental system for graph-based clustering that compares classical methods with quantum-assisted approaches. The study will examine solution quality, computational resources, and the effects of preprocessing and execution settings under comparable conditions. It is an investigation of feasibility and behavior, with no assumed practical quantum advantage.
 
-A planned interactive application will use a FastAPI backend and React frontend, with prepared experiments and defaults for ordinary use and advanced controls for detailed studies. It will support inspection of configurations and results, while run identifiers, configurations, seeds, and development versions provide traceability. Reusable algorithms will be maintained separately from the interface in the development repository. A secondary semi-supervised binary classification experiment belongs to a separate application mode and does not replace the core clustering study.
+A planned interactive application will use a FastAPI backend and React frontend, with prepared experiments and defaults for ordinary use and advanced controls for detailed studies. It will support inspection of configurations and results, while run identifiers, configurations, seeds, and development versions provide traceability. Reusable algorithms will be maintained separately from the interface. A secondary semi-supervised binary classification experiment belongs to a separate application mode and does not replace the core clustering study.
+
+## Project timeline
+
+The project spans three weeks, from Friday 13 November to Friday 4 December 2026. In Figure X, the start and the ends of weeks 1, 2 and 3 correspond to 13 November, 20 November, 27 November and 4 December, respectively. The activities overlap: topic and dataset selection begin first, followed by literature review, notebook-based pipeline development and report drafting. Application work and final report and presentation preparation take place in the later part of the period.
+
+![Project timeline showing overlapping activities over three weeks](01_figures/timeline.jpg)
+
+**Figure X.** Project timeline from 13 November to 4 December 2026.
 
 ## Project Objectives
 

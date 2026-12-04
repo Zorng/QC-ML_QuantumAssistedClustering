@@ -44,4 +44,4 @@ Davies–Bouldin compares the spread within each cluster with its separation fro
 
 The classical baselines and the QAOA variants use the same observation IDs for the headline comparison. Within QAOA, COBYLA, first-order SPSA, and Adam are compared under the same graph objective, starting angles, and output decoding rule. The graph objective guides the optimizer. Silhouette and ARI assess the partition it produces. We report the scores and runtime separately, alongside cluster sizes and reasons for failed runs or unavailable scores. This lets us see whether a method produces more compact groups, better diagnosis agreement, or a shorter runtime on the observations studied.
 
-The [adopted evaluation method](../../03_detail_concept/05_optimization_and_evaluation/content.md) specifies the fitted scoring space. The [implementation and results](../../04_implementation/01_clustering_evaluation_results/content.md) report the measured comparisons.
+The evaluation method in Section III specifies the fitted scoring space. The clustering results in Section IV report the measured comparisons.

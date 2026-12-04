@@ -6,7 +6,7 @@ This subsection examines the classical optimization loop used to tune QAOA and t
 
 The Quantum Approximate Optimization Algorithm (QAOA) uses a quantum circuit to generate candidate solutions and a classical optimizer to choose the circuit angles. The circuit runs at a set of angles and produces bitstrings. These bitstrings estimate the expected objective value, which the optimizer uses to choose another set of angles. After optimization, fresh measurements at the returned angles give candidate assignments for decoding [[1]](ref.md#farhi2014-qaoa).
 
-In our clustering problem, the objective describes the cost of splitting a similarity graph into groups. We seek a lower expected graph cost. The [evaluation review](../05_evaluation_and_experimental_design/content.md) explains how Silhouette, adjusted Rand index (ARI), and runtime assess the resulting partition and the cost of producing it. These measures answer different questions from the graph objective.
+In our clustering problem, the objective describes the cost of splitting a similarity graph into groups. We seek a lower expected graph cost. The evaluation literature review in Section II explains how Silhouette, adjusted Rand index (ARI), and runtime assess the resulting partition and the cost of producing it. These measures answer different questions from the graph objective.
 
 ## Selection and comparison of classical optimizers
 
@@ -24,7 +24,7 @@ We chose three methods that use different information to decide how to update th
 
 For QAOA, we estimate Adam's gradient using parameter-shift rules for the circuit's Pauli rotations. The method evaluates the objective at shifted gate settings and combines the results. A single circuit angle can control several gates, so one gradient can require multiple shifted circuit evaluations [[6]](ref.md#schuld2019-analytic-gradients). The development adapter uses PennyLane's built-in Adam to apply the resulting gradient.
 
-Within each matched comparison, the methods used the same graph objective, initial angles, and execution conditions. We compared progress against objective evaluations, circuit executions, shots, and simulation time because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of work. The [implementation and results](../../04_implementation/03_optimizer_and_noise_results/content.md) report the measured comparisons.
+Within each matched comparison, the methods used the same graph objective, initial angles, and execution conditions. We compared progress against objective evaluations, circuit executions, shots, and simulation time because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of work. The implementation results in Section IV report the measured comparisons.
 
 ## Finite-shot variability and quantum noise
 

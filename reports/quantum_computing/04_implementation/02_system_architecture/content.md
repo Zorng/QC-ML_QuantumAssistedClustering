@@ -1,25 +1,39 @@
-The runtime architecture describes where the interface, services, computations and files operate. It complements the logical pipeline by showing how a user or notebook invokes that pipeline. Figure X depicts the local application arrangement; it does not assert a particular hardware specification or cloud deployment.
+The runtime architecture connects the hosted interface to the local computation pipeline. Figure X shows the selected deployment design; its configuration and deployment have not yet been verified.
 
 ```mermaid
 flowchart LR
-    subgraph Local[Local computer]
-    B[Browser: React interface] -->|live HTTP requests| V[Vite development server and API proxy]
-    V -->|API requests| A[FastAPI backend]
-    A --> J[Local job executor]
-    J --> P[Reusable Python pipeline]
-    N[Jupyter notebook kernel] --> P
-    D[Dataset files] --> P
-    P --> R[Result and run-record files]
-    J --> R
+    subgraph HF[Hugging Face Spaces]
+    H[Compiled React frontend]
+    end
+    subgraph User[User device]
+    B[Browser]
+    end
+    F[Tailscale Funnel public HTTPS endpoint]
+    subgraph Mac[Mac]
+    A[FastAPI backend]
+    J[Local job executor]
+    P[Python pipeline and simulators]
+    N[Jupyter notebook kernel]
+    D[Local dataset files]
+    R[Local results and run records]
+    A --> J --> P
+    N --> P
+    D --> P
+    P --> R
     A -->|retrieve status and exports| R
     end
+    H -->|static assets| B
+    B -->|HTTPS API requests| F
+    F --> A
 ```
 
-**Figure X.** Local runtime architecture for application and notebook execution. The frontend can also use fixture mode, in which example records are replayed without running the pipeline.
+**Figure X.** Selected deployment architecture for the hosted interface and local computation pipeline.
 
-In live mode, the browser sends requests through the Vite proxy or a configured API address to FastAPI. The backend validates submissions and queues work for a local job executor, which invokes the shared Python methods. Dataset files provide inputs; results and job records are stored on the local filesystem and can be retrieved or exported through the API. A notebook kernel is an alternative caller for the same reusable methods. Fixture mode is separate from live execution.
+Hugging Face Spaces serves the compiled frontend to the user's browser. In live mode, the browser sends API requests through the public Tailscale Funnel endpoint to FastAPI on the Mac; the static frontend host does not execute those requests. The backend validates submissions and queues work for the shared Python pipeline. Datasets and results remain on the Mac, while a notebook kernel can invoke the reusable methods separately. Vite's proxy is used for local development rather than as the production connection.
 
-The live interface supports the existing clustering run workflow. The full-feature PCA and zero-noise-extrapolation studies are separate notebook workflows and are not represented here as integrated application controls. The runtime layout does not require a database or quantum processor for the reported simulator experiments.
+For live computation to be available, the Mac must be awake and online, with the backend and tunnel running. The backend must permit the actual hosted frontend origin through its cross-origin configuration, and public run access requires suitable access controls before deployment. Fixture mode instead replays example records without executing an algorithm; it is distinct from an unavailable live backend.
+
+The live interface supports the existing clustering run workflow. The full-feature PCA and zero-noise-extrapolation studies remain separate notebook workflows and are not represented here as integrated application controls. The reported quantum experiments use simulators.
 
 ### Execution environment
 

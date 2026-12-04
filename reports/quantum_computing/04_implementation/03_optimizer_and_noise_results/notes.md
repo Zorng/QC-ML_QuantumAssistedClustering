@@ -1,6 +1,6 @@
 # Traceability for the optimizer and noise results
 
-All cited runs were generated from QCluster-Lab commit `a9536e3b392e4213d6618e2740ec69db29a3bf17` with a clean working tree.
+The optimizer and initial noise runs were generated from QCluster-Lab commit `a9536e3b392e4213d6618e2740ec69db29a3bf17` with a clean working tree.
 The v1 records carry source SHA-256 `672ed5a118d94eb60c2dd8dbcc439f1ede064717e55f3ffd93be6047219037ef`.
 Environment: python 3.13.16, numpy 2.5.5, quantum-clustering 0.1.0, scikit-learn 1.9.1, scipy 1.18.1, threadpoolctl 3.8.0, pandas 3.1.1, matplotlib 3.11.2, pennylane 0.45.1.
 Artifact paths below are relative to the QCluster-Lab root.
@@ -56,3 +56,8 @@ Artifact paths below are relative to the QCluster-Lab root.
 | 5 | `run-6d911ea4aaa84008bf3e744b323df0e4` | `run-c03629d22156483693077f272770d770` | `run-cadcbf71edad425ea766154e36cc1387` |
 | 6 | `run-831e3fa23ce44cb5b58a3d2b386340da` | `run-a19cbbc4f3624acd9aea07eb6112a72e` | `run-b618b301f69c4957b2c1b5eb00aaff3a` |
 | 7 | `run-9f63a761c1df479fb76e7bc1223b391c` | `run-8a611d70fbca4a788bd1c539eeccdc1c` | `run-e052cd872aa7468f987b671f29239330` |
+
+
+## Zero-noise extrapolation follow-up
+
+The verification summary is recorded in the development repository's `docs/zne_protocol.md`, introduced at commit `c6739ad470e0a7ac4ce9596f9861c2954525c918`, and specifies 30 paired seeds, equal total shot budgets, frozen angles, synthetic gate noise and no readout noise. The WDBC replay used source run `run-8a9d4145973f4621be69fc8f3cd2ce27`. The original follow-up study artifacts and study identifier were not available in this local checkout; the account above relies on the checked-in protocol's verification summary. Retain this limitation when incorporating the complete study evidence.

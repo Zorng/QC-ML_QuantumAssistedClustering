@@ -1,4 +1,4 @@
-The representation stage prepares feature-only coordinates for clustering. The [literature review](../../02_literature_review/01_preprocessing_and_pca/content.md) explains the underlying PCA and quantum phase-estimation methods; this subsection states the choices made for this project.
+The representation stage prepares feature-only coordinates for clustering. The PCA literature review in Section II explains the underlying PCA and quantum phase-estimation methods; this subsection states the choices made for this project.
 
 ### Preparation and matched inputs
 

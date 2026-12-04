@@ -18,7 +18,7 @@ We compared direct K-Means, spectral clustering, and QAOA on eight matched subse
 
 ![Paired Silhouette and ARI scores for K-Means, spectral clustering, and QAOA on the eight WDBC subsets](04_figures/wdbc_clustering_scores.png)
 
-**Figure X.** Each line connects the three methods on one matched subset. The diamonds show the method medians. Source and run IDs are recorded in the [evidence notes](notes.md).
+**Figure X.** Each line connects the three methods on one matched subset. The diamonds show the method medians.
 
 K-Means had the highest median Silhouette and spectral clustering the highest median ARI in these subsets. QAOA's selected assignments reached the exact minimum of its own two-group objective on all eight subsets. The exact check used the same graph and balance penalty. These outcomes show that minimizing the graph objective and matching diagnoses measure different properties of the partition. Across eight attempts, QAOA used 808 simulator circuit executions and 16,384 final shots. Its wall time describes classical simulation on the study machine.
 

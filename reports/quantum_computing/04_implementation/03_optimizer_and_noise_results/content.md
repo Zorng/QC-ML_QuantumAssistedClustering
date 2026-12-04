@@ -25,7 +25,7 @@ All 24 optimizer attempts were valid, with zero invalid and zero failed. SciPy r
 
 ![Optimizer progress against evaluations, circuit executions, simulated shots, and elapsed optimizer time in the ideal finite-shot study](04_figures/convergence_ideal_finite_shot.png)
 
-**Figure X.** The optimizer traces show objective estimates at search or monitoring points and cumulative resources. Time covers the classical simulator and optimizer adapter. Preprocessing, final sampling, metrics, and enumeration are outside that timing boundary. Source and run IDs are in the [evidence notes](notes.md).
+**Figure X.** The optimizer traces show objective estimates at search or monitoring points and cumulative resources. Time covers the classical simulator and optimizer adapter. Preprocessing, final sampling, metrics, and enumeration are outside that timing boundary.
 
 The exact expectation in the table averages all possible outcomes at the returned angles. The selected assignment uses the lowest-cost valid bitstring from the final shot batch. The selected assignment matched the exactly enumerated two-group optimum on every attempt. The six groups also shared median Silhouette 0.255 and median adjusted Rand index (ARI) 0.500. Silhouette used the common scaled original features and ARI used diagnoses only after clustering. The differences in expectations and training resources therefore did not translate into differences in these reported partition scores. The two subsets and fixed settings support a descriptive comparison.
 
@@ -46,8 +46,12 @@ We first used a four-qubit synthetic fixture and then replayed the eight-qubit W
 
 ![Exact probability expectations and the three sampled means per condition for the frozen eight-qubit WDBC circuit](04_figures/wdbc_expectations.png)
 
-**Figure X.** Diamonds show the exact expectations and blue dots show the independent shot batches. The dashed line marks the exact ideal reference. Source and run IDs are in the [evidence notes](notes.md).
+**Figure X.** Diamonds show the exact expectations and blue dots show the independent shot batches. The dashed line marks the exact ideal reference.
 
 All 18 noise attempts were valid, with zero invalid and zero failed. Each counted one final circuit execution and 1,024 simulated shots. It reused the same probability vector for the exact expectation and shot draws. The final-sampling timer covers the probability calculation, any readout transformation, sampling, and decoding. In the WDBC replay both modeled effects shifted the exact expectation slightly downward, and the shift was smaller than the observed between-batch SD in each noisy condition. The lower exact expectation describes a change in the modeled distribution. Silhouette and ARI were outside the scope of this experiment.
 
-These timings describe classical simulation. The results show the behavior of one frozen WDBC instance and a synthetic fixture. Optimization under noise and zero-noise extrapolation (ZNE) are future studies. A ZNE study would use extra circuits and shots to estimate the zero-noise expectation and compare its error to the unmitigated estimate.
+These timings describe classical simulation. The results show the behavior of one frozen WDBC instance and a synthetic fixture; they do not describe optimization under noise.
+
+## Zero-noise extrapolation follow-up
+
+A later simulator study held the circuit angles fixed and compared a linear zero-noise extrapolation estimate with an unmitigated estimate under the same total shot budget. It used synthetic gate noise, disabled readout noise, and tested a four-qubit fixture and an eight-sample WDBC replay. Across 30 paired batches per instance, the extrapolated mean was closer to the exact ideal expectation in both cases, but its variance and root-mean-square error were higher. This is a diagnostic of expected cost, not evidence of better cluster assignments.

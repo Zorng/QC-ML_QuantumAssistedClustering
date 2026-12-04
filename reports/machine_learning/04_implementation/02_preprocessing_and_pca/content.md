@@ -4,7 +4,7 @@ The following representation study compares the implemented classical PCA with t
 
 The study used a four-point synthetic fixture and a WDBC subset of 64 cases chosen without diagnoses using subset seed 42. The WDBC comparison selected the original `mean_radius` and `mean_texture` features. For each dataset, z-score and centered-range scaling were fitted once on the same selected cases and applied to both methods; each retained one direction. The quantum circuit used eight phase qubits and one target qubit, with 8,192 shots for phase discovery and 8,192 shots for each of the three tomography bases. Sampling seeds 7, 42, and 101 were tested for each setting: 12 attempts in total, each using 32,768 shots and eight simulated circuit executions [[1]](ref.md#qcluster-pca-study).
 
-The study was rerun from archived implementation commit `054030e4cc9f4fe71e7775b3a1c1cf955c808cf3`, with comparison ID `45bbc1f2-7629-4cd3-814c-dff2080369e2`. The archive did not include Git metadata, so the commit provenance was checked separately. The per-attempt evidence and reproduction details are retained with this section [[1]](ref.md#qcluster-pca-study).
+The two methods were compared using the same input and preprocessing settings [[1]](ref.md#qcluster-pca-study).
 
 ### Controlled synthetic fixture
 
@@ -34,11 +34,11 @@ All 12 rerun attempts completed. Table X reports the classical optimal variance 
 | Z-score | 0.674452 | 0.674435 ± 0.000022 | 3 / 3 |
 | Centered range | 0.674724 | 0.674694 ± 0.000020 | 3 / 3 |
 
-For unit classical direction $v$ and measured direction $\hat v$, captured variance is $\frac{v^\mathsf{T}Sv}{\operatorname{tr}(S)}$, using the same fitted covariance $S$. Figure X compares this quantity for both methods across all four settings. The shortfall is the classical ratio minus the measured ratio, expressed in percentage points. The lower panel also shows each of the three seeds; these are repeated measurements on the same data, not independent datasets. Projector distances and other per-attempt values remain in the evidence table. These results do not show that either scaling gives better clusters.
+For unit classical direction $v$ and measured direction $\hat v$, captured variance is $\frac{v^\mathsf{T}Sv}{\operatorname{tr}(S)}$, using the same fitted covariance $S$. Figure X compares this quantity for both methods across all four settings. The shortfall is the classical ratio minus the measured ratio, expressed in percentage points. The lower panel also shows each of the three seeds; these are repeated measurements on the same data, not independent datasets. These results do not show that either scaling gives better clusters.
 
 ![Classical and quantum-assisted captured variance and per-seed shortfall](04_figures/pca_comparison.png)
 
-**Figure X.** Captured variance and shortfall for the four dataset and scaling settings. Upper bars show the classical optimum and mean of three measured directions; lower bars show mean shortfall and dots show individual seeds. All 12 attempts completed. Source: archived-commit rerun [[1]](ref.md#qcluster-pca-study).
+**Figure X.** Captured variance and shortfall for the four dataset and scaling settings. Upper bars show the classical optimum and mean of three measured directions; lower bars show mean shortfall and dots show individual seeds. All 12 attempts completed. Source: project study [[1]](ref.md#qcluster-pca-study).
 
 ### Scope and resource interpretation
 

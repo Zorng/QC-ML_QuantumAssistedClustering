@@ -12,5 +12,7 @@ The project combines numerical computation, quantum simulation and an interactiv
 | Pandas, Matplotlib and Jupyter | Notebook-based inspection, experiment tables and figures. |
 | React, TypeScript, Vite and Tailwind CSS | Browser interface, typed client, development server and styling. |
 | FastAPI | HTTP endpoints for validation, run submission, status and result retrieval. |
+| Hugging Face Spaces | Selected host for the compiled React frontend. |
+| Tailscale Funnel | Selected public HTTPS tunnel connecting the hosted frontend to the FastAPI backend on the Mac. |
 
-Quantum experiments reported here use simulators. Classical preparation, measurement processing and projection are included as separate parts of the workflow; the presence of a quantum software library does not imply execution on quantum hardware.
+The hosting and tunnel configuration is selected but has not yet been verified as deployed. Quantum experiments reported here use simulators. Classical preparation, measurement processing and projection are included as separate parts of the workflow; the presence of a quantum software library does not imply execution on quantum hardware.

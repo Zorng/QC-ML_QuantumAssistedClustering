@@ -6,10 +6,10 @@ This chapter connects the logical pipeline to the software used to run and inspe
 
 | Layer | Role and implementation |
 | --- | --- |
-| Reusable methods | `src/quantum_clustering/` contains dataset preparation, scaling, PCA, graph, clustering, QAOA, optimization and evaluation modules. |
+| Reusable methods | The reusable Python package contains dataset preparation, scaling, PCA, graph, clustering, QAOA, optimization and evaluation modules. |
 | Experiments and records | Configuration files and notebooks select settings; experiment and run-record modules retain configuration, results, status and provenance. |
-| Backend | `app/backend/` provides a FastAPI interface over the existing experiment functions and run records. |
-| Frontend | `app/frontend/` contains a React interface; its current API client supplies fixture data. Connecting it to the live backend remains future work. |
+| Backend | The backend provides a FastAPI interface over the existing experiment functions and run records. |
+| Frontend | The frontend contains a React interface; its current API client supplies fixture data. Connecting it to the live backend remains future work. |
 
 Notebooks and the backend invoke the reusable experiment functions, which produce the same run-record format. The backend exposes recorded results for retrieval and export through its interface. Classical preprocessing and score construction are performed outside the quantum circuits. The quantum routines in the reported studies use simulators, and their circuit resources are interpreted separately from classical preparation and reconstruction. The result subsections that follow describe the configurations and evidence for each experiment; a completed backend does not by itself imply an integrated live frontend.
 

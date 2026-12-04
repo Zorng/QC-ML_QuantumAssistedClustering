@@ -1,4 +1,4 @@
-The QAOA experiments examine optimizer and noise behavior, while pipeline evaluation compares the partitions returned by all clustering branches. Algorithmic background appears in the [optimizer and noise review](../../02_literature_review/04_optimizers_and_noise/content.md).
+The QAOA experiments examine optimizer and noise behavior, while pipeline evaluation compares the partitions returned by all clustering branches. Algorithmic background appears in the optimizer and noise literature review in Section II.
 
 ### QAOA optimization and noise experiments
 
@@ -16,7 +16,7 @@ The methods share the declared graph, initial angles and execution condition wit
 
 #### Simulation and noise conditions
 
-The studies distinguish ideal exact expectations, ideal finite-shot estimates and noisy simulation. The gate-noise experiment uses specified synthetic channels after executed gates; the separate readout model uses directional probabilities from a teacher-provided calibration screenshot whose timestamp is unavailable. These are simulation conditions, not measurements from quantum hardware. The [implementation results](../../04_implementation/03_optimizer_and_noise_results/content.md) provide the actual settings and outcomes.
+The studies distinguish ideal exact expectations, ideal finite-shot estimates and noisy simulation. The gate-noise experiment uses specified synthetic channels after executed gates; the separate readout model uses directional probabilities from a teacher-provided calibration screenshot whose timestamp is unavailable. These are simulation conditions, not measurements from quantum hardware. The optimizer and noise results in Section IV provide the actual settings and outcomes.
 
 The zero-noise extrapolation diagnostic fixes the circuit angles and disables readout noise. After decomposition to executed gates, it folds gates at scale factors 1, 3 and 5, then uses a linear fit to estimate the zero-noise intercept. Its total shot budget is compared with an unmitigated estimate using the same total budget. The result is an expected-cost diagnostic, not a new partition or evidence of improved clustering.
 
