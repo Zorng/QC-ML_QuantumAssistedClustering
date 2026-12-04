@@ -24,7 +24,7 @@ We chose three methods that use different information to decide how to update th
 
 For QAOA, we estimate Adam's gradient using parameter-shift rules for the circuit's Pauli rotations. The method evaluates the objective at shifted gate settings and combines the results. A single circuit angle can control several gates, so one gradient can require multiple shifted circuit evaluations [[6]](ref.md#schuld2019-analytic-gradients). The development adapter uses PennyLane's built-in Adam to apply the resulting gradient.
 
-Within each matched comparison, the methods used the same graph objective, initial angles, and execution conditions. We compared progress against objective evaluations, circuit executions, shots, and simulation time because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of work. The [implementation and results](../../04_implementation/01_optimizer_and_noise_results/content.md) report the measured comparisons.
+Within each matched comparison, the methods used the same graph objective, initial angles, and execution conditions. We compared progress against objective evaluations, circuit executions, shots, and simulation time because an Adam update, an SPSA update, and a COBYLA search step can require different amounts of work. The [implementation and results](../../04_implementation/03_optimizer_and_noise_results/content.md) report the measured comparisons.
 
 ## Finite-shot variability and quantum noise
 

@@ -1,27 +1,27 @@
-A classical optimization loop selects QAOA circuit angles; evaluation then compares the resulting partition with the classical baselines under a common protocol. The settings below describe a measured study, rather than mandatory settings for every run.
+The QAOA experiments examine optimizer and noise behavior, while pipeline evaluation compares the partitions returned by all clustering branches. Algorithmic background appears in the [optimizer and noise review](../../02_literature_review/04_optimizers_and_noise/content.md).
 
-## Optimizer updates and their cost
+### QAOA optimization and noise experiments
 
-Table X compares the update methods and their measured-study settings.
+Table X records the choices and work accounting used in the matched QAOA study.
 
-**Table X. QAOA optimizer behavior and settings in the matched study.**
+**Table X. Optimizer settings and charged work in the matched study.**
 
-| Optimizer | How it updates the angles | Settings and charged work |
-|---|---|---|
-| COBYLA | Fits a local linear model from objective values and searches within a trust region. SciPy performs the search without a supplied gradient [[1]](ref.md#scipy-cobyla). | Initial trust-region radius 0.5, tolerance $10^{-6}$, and at most 400 objective calls. Every call is charged. The adapter returns the best evaluated angles. |
-| First-order SPSA | Simultaneous perturbation stochastic approximation moves all angles in a random direction and evaluates both signs to estimate a gradient [[2]](ref.md#spall1992-spsa). | Initial update and perturbation gains $a=c=0.1$, gain offset $A=5$, and decay exponents 0.602 and 0.101, respectively. One perturbation pair plus one monitoring evaluation costs three calls per update after the initial evaluation. |
-| Adam | Uses running estimates of the gradient and its square to adapt the angle updates. PennyLane applies the supplied gradient with a fresh optimizer state per run [[3]](ref.md#kingma2015-adam). | Learning rate 0.05, moment decay rates 0.9 and 0.999, and numerical stabilizer $10^{-8}$. Each update charges all shifted circuit evaluations plus one monitoring call after the initial evaluation. |
+| Optimizer | Study settings | Charged work |
+| --- | --- | --- |
+| COBYLA [[1]](ref.md#scipy-cobyla) | Initial trust-region radius 0.5, tolerance $10^{-6}$, at most 400 objective calls | Every objective call; the adapter returns the best evaluated angles |
+| First-order SPSA [[2]](ref.md#spall1992-spsa) | Initial gains $a=c=0.1$, offset $A=5$, decay exponents 0.602 and 0.101 | One perturbation pair and one monitoring evaluation per update, after initialization |
+| Adam [[3]](ref.md#kingma2015-adam) | Learning rate 0.05, moment decay rates 0.9 and 0.999, stabilizer $10^{-8}$ | All shifted-gate evaluations and one monitoring call per update, after initialization [[4]](ref.md#schuld2019-analytic-gradients) |
 
-For Adam, one shared angle can affect several gates. We shift one gate angle at a time by $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$. Half the difference in expected cost gives a derivative with respect to that gate angle. The chain rule multiplies each derivative by the gate angle's dependence on the shared angle and sums the contributions. The eight-qubit, one-layer full graph has 28 two-qubit cost rotations and 8 mixer rotations, so one gradient takes $2(28+8)=72$ shifted evaluations. With one initial evaluation and one monitoring call per complete update, five updates take $1+5(72+1)=366$ evaluations [[4]](ref.md#schuld2019-analytic-gradients).
+The methods share the declared graph, initial angles and execution condition within each comparison. Objective evaluations, circuit executions, shots and runtime are recorded because an update does not have the same cost for each optimizer. The expectation optimized during training is distinguished from the cost and validity of the final sampled assignment.
 
-## Exact, finite-shot, and noisy simulation
+#### Simulation and noise conditions
 
-An **exact ideal expectation** uses the full outcome probabilities from the ideal statevector simulator. A circuit execution computes that distribution, with zero sampled shots. An **ideal finite-shot estimate** uses a finite number of draws from those probabilities. One draw is one shot. Repeated batches can yield different sample means while the underlying ideal expectation stays fixed. A **noisy simulation** changes the distribution itself. Its exact probability expectation and finite-shot sample mean remain separate measurements.
+The studies distinguish ideal exact expectations, ideal finite-shot estimates and noisy simulation. The gate-noise experiment uses specified synthetic channels after executed gates; the separate readout model uses directional probabilities from a teacher-provided calibration screenshot whose timestamp is unavailable. These are simulation conditions, not measurements from quantum hardware. The [implementation results](../../04_implementation/03_optimizer_and_noise_results/content.md) provide the actual settings and outcomes.
 
-For gate noise, PennyLane's density-matrix simulator propagates a mixed state through the gates and noise channels. Each logical Ising $ZZ$ rotation is executed as a controlled-NOT (CNOT), a target-wire $Z$ rotation, and a second CNOT. We apply a one-wire Pauli depolarizing channel with synthetic probability 0.002 after every executed one-qubit gate, including the initial Hadamards and the $Z$ rotations from decomposition. Each CNOT is followed by independent channels of probability 0.01 on its two wires. Each probability is the total chance of applying one of the three Pauli errors $X$, $Y$, or $Z$ with equal weights.
+The zero-noise extrapolation diagnostic fixes the circuit angles and disables readout noise. After decomposition to executed gates, it folds gates at scale factors 1, 3 and 5, then uses a linear fit to estimate the zero-noise intercept. Its total shot budget is compared with an unmitigated estimate using the same total budget. The result is an expected-cost diagnostic, not a new partition or evidence of improved clustering.
 
-For readout noise, the circuit evolves ideally. Before sampling, a separate assignment model changes the probability of recording 0 when the intended bit is 1, or recording 1 when the intended bit is 0. We use the two directional probabilities from a teacher-provided `ibm_boston` calibration screenshot, assigning logical wire $i$ to screenshot row $i$. The calibration timestamp is unavailable. IBM's assignment probabilities can reflect preparation and measurement effects. We model them as independent errors at readout. All circuits run in simulation.
+### Pipeline evaluation
 
-## Partition evaluation
+K-Means, spectral clustering and QAOA are compared on the same ordered samples. Each partition must have the required nonempty groups before headline scoring. Silhouette uses a common scaled original-feature space; adjusted Rand index compares assignments with diagnoses only after clustering [[5]](ref.md#scikit-learn-clustering-evaluation). Invalid or unavailable scores retain a reason. PCA retained variance and subspace checks assess representation agreement; they do not replace evaluation of the final clusters.
 
-Each method's assignment is checked for the required number of nonempty groups. Silhouette compares within-group and nearest other-group distances in a declared shared scoring space. Adjusted Rand index compares the assignment with diagnosis labels after clustering and is insensitive to swapping the group names [[5]](ref.md#scikit-learn-clustering-evaluation). Invalid partitions or unavailable scores retain their status and reason. The measured WDBC comparison uses scaled original features for headline Silhouette; a different fitting population must be recorded.
+Runtime and resource records use declared boundaries for preprocessing and PCA, solver execution, and evaluation. When a fitted representation is reused, its fitting cost is reported separately so it is not counted repeatedly within a shared run; comparisons state whether that cost is included for each method. These records describe computational work separately from partition quality.

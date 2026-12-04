@@ -2,7 +2,7 @@
 
 ## Initial end-to-end benchmark
 
-The baseline study compared K-Means, spectral clustering, and QAOA on eight matched subsets of 12 WDBC observations. All methods used two principal components per subset; the QAOA runs used two layers, balance weight 1, exact COBYLA training with a 100-evaluation cap, and 2,048 final shots per subset. All three methods produced eight valid partitions each. QAOA's selected assignments matched its exactly enumerated two-group optimum across the eight subsets. QAOA used 808 simulator circuit executions and a median 1.895 s from preprocessing to partition. The source configuration and run records document the benchmark; the implementation evidence uses development commit `a9536e3b392e4213d6618e2740ec69db29a3bf17`.
+The baseline study compared K-Means, spectral clustering, and QAOA on eight matched subsets of 12 WDBC observations. All methods used two principal components per subset; the QAOA runs used two layers, balance weight 1, exact COBYLA training with a 100-evaluation cap, and 2,048 final shots per subset. All three methods produced eight valid partitions each. QAOA's selected assignments matched its exactly enumerated two-group optimum across the eight subsets. QAOA used 808 simulator circuit executions and a median 1.895 s from preprocessing to partition.
 
 ## Matched optimizer comparison
 

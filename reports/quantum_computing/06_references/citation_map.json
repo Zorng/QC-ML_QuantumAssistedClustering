@@ -13,8 +13,10 @@
     "03_detail_concept/04_graph_and_clustering/content.md",
     "03_detail_concept/05_optimization_and_evaluation/content.md",
     "04_implementation/content.md",
-    "04_implementation/01_optimizer_and_noise_results/content.md",
-    "04_implementation/02_preprocessing_and_pca/content.md",
+    "04_implementation/01_technology_used/content.md",
+    "04_implementation/02_system_architecture/content.md",
+    "04_implementation/03_optimizer_and_noise_results/content.md",
+    "04_implementation/04_preprocessing_and_pca/content.md",
     "05_conclusion/content.md",
     "07_appendix/content.md"
   ],

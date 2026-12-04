@@ -1,6 +1,6 @@
 # Application technology stack
 
-The [QAOA implementation and results](01_optimizer_and_noise_results/content.md) document the measured optimizer and noise studies. The proposed settings and ZNE notes below preserve the earlier design rationale.
+The [QAOA implementation and results](03_optimizer_and_noise_results/content.md) document the measured optimizer and noise studies. The proposed settings and ZNE notes below preserve the earlier design rationale.
 
 The planned application uses a FastAPI backend to provide the API, validate inputs, and orchestrate shared algorithms and results. A React frontend will provide controls and result views. Reusable algorithms will remain separate from the interface in the development repository's `src/quantum_clustering/` directory.
 
@@ -188,4 +188,4 @@ The final experimental specification requires the loss, decoding, compilation ta
 
 # Architecture verification
 
-Checked local QCluster-Lab commit `f407cfb5a5178d84699b91551176b463d6afc704` on Dec. 3, 2026: `src/quantum_clustering/`, `app/backend/qcluster_api/app.py`, `app/backend/README.md`, `app/frontend/package.json` and `app/frontend/src/api/index.ts`. The frontend's `createApiClient` returns a fixture client; live connection is not asserted. Notebook and configuration paths are relative to the separate development repository.
+Checked local QCluster-Lab commit `f407cfb5a5178d84699b91551176b463d6afc704` on Dec. 3, 2026: `src/quantum_clustering/`, `app/backend/qcluster_api/app.py`, `app/backend/README.md`, `app/frontend/package.json` and `app/frontend/src/api/index.ts`. At that revision, the frontend's `createApiClient` returned a fixture client; the later live-mode implementation is documented in `02_system_architecture/notes.md`. Notebook and configuration paths are relative to the separate development repository.
