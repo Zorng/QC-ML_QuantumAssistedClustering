@@ -5,12 +5,30 @@ The v1 records carry source SHA-256 `672ed5a118d94eb60c2dd8dbcc439f1ede064717e55
 Environment: python 3.13.16, numpy 2.5.5, quantum-clustering 0.1.0, scikit-learn 1.9.1, scipy 1.18.1, threadpoolctl 3.8.0, pandas 3.1.1, matplotlib 3.11.2, pennylane 0.45.1.
 Artifact paths below are relative to the QCluster-Lab root.
 
-## Matched optimizer study (#48)
+## Five-method WDBC benchmark (Notebook 19)
+
+- Study directory `results/final_evaluation/review-4ac2403f2338490f80423cfeca10044f`. Notebook `notebooks/19_final_evaluation.ipynb`, Section 1, and `src/quantum_clustering/final_evaluation.py` document the matched comparison.
+- `source_runs.json` records base commit `62bd1ee2847b2795a26eb3c09491229b9c04608b`, a dirty working tree, and source SHA-256 `f430a20b8e6f05deeb72ae3cdad77b8c102038f8c32079a87772e4e386a91d19`.
+- `matched_method_protocol.json` records subset seeds 4801, 4802, 4803, 4808, 4811, 4812, 4816, and 4817 and the two QAOA seed pairs. Its SHA-256 is `39df0c580eac8d76f4ace322d56bc6ab5912399de55d8289842f31f64844f5d8`.
+- `matched_method_attempts.csv` identifies all 64 `matched_runs/<run-id>/record.json` files. The benchmark uses `matched_method_summary.csv`, SHA-256 `3fff54def049aba79ee33710878381a3226515bfa116f2d0b50052d6c801081f`, for outcomes, scores, and timing. The training evaluations and shots were calculated separately as medians of `resources.training` across the 16 saved records for each optimizer. The resulting pairs are 43 and 11,008 for COBYLA, 400 and 102,400 for SPSA, and 366 and 93,696 for Adam.
+- `04_figures/wdbc_five_method_benchmark.png` is the first embedded plot in the `matched-benchmark-bars` cell of Notebook 19 at `411f0a3e7661fedcf2c89339b4c74170694ab67c`. Its labels match the summary export, with end-to-end times converted from seconds to milliseconds.
+- `04_figures/wdbc_optimizer_training_work.png` is the second embedded plot in the `matched-benchmark-bars` cell of Notebook 19 at `411f0a3e7661fedcf2c89339b4c74170694ab67c`. Its labels were checked against the 48 raw training records. Those records give 37–49 evaluations for COBYLA, 133 gradient estimates per SPSA run, and five gradients per Adam run.
+
+## Historical two-subset optimizer study (#48)
 
 - Source: `notebooks/16_optimizer_comparison.ipynb` and `configs/optimizer_comparison.json`. File SHA-256 `62fdaaee3f3e4c9ad993f2dcc5af8ce28b505ba5e9b7a29f88f8b6bd2ea4abd0`.
 - Saved study: `results/optimizer_comparison/evaluation-5d3346609a8847bbb919a343d7293204`. It contains the configuration snapshot, `attempts.csv`, `summary.csv`, `convergence.csv`, `budget_preflight.csv`, `exact_diagnostics.csv`, and `runs/<run-id>/record.json`.
-- Table X uses `summary.csv` for group medians and `attempts.csv` for ranges, unused budgets, and termination reasons. The exact-expected-cost values reuse the probabilities obtained at final sampling. `exact_diagnostics.csv` accounts for 256 classical assignment evaluations per subset and zero circuit executions or shots. It lists both unconstrained and two-group minima. The report uses the two-group minimum.
-- Figure X, `04_figures/convergence_ideal_finite_shot.png`, lays out the notebook's four resource axes in two rows using the finite-shot data in `convergence.csv`. Each trace comes from an attempt in the finite-shot rows below. The original finite-shot and exact-training plots are retained in the development results.
+- The historical results use `summary.csv` for group medians and `attempts.csv` for ranges, unused budgets, and termination reasons. The six groups shared median Silhouette 0.255 and median ARI 0.500. COBYLA's median evaluation counts were 101 under exact training and 40 under finite-shot training. The exact-expected-cost values reuse the probabilities obtained at final sampling. `exact_diagnostics.csv` accounts for 256 classical assignment evaluations per subset and zero circuit executions or shots, and lists unconstrained and two-group minima.
+- The archived `04_figures/convergence_ideal_finite_shot.png` shows the notebook's four resource axes in two rows using the finite-shot data in `convergence.csv`. The original finite-shot and exact-training plots are retained in the development results.
+
+| Training | Optimizer | Exact expectation, median [min, max] | Median evaluations / circuits | Median training shots | Median optimizer seconds |
+|---|---|---:|---:|---:|---:|
+| Exact | COBYLA | 9.039 [8.884, 9.195] | 101 / 101 | 0 | 0.333 |
+| Exact | SPSA | 9.068 [8.886, 9.199] | 400 / 400 | 0 | 0.976 |
+| Exact | Adam | 10.035 [9.897, 10.172] | 366 / 366 | 0 | 0.867 |
+| Ideal finite shot | COBYLA | 9.240 [8.940, 9.915] | 40 / 40 | 10,240 | 0.137 |
+| Ideal finite shot | SPSA | 9.046 [8.889, 9.200] | 400 / 400 | 102,400 | 0.991 |
+| Ideal finite shot | Adam | 10.031 [9.893, 10.168] | 366 / 366 | 93,696 | 0.879 |
 
 | Training | Subset seed | Repeat | COBYLA run ID | SPSA run ID | Adam run ID |
 |---|---:|---:|---|---|---|
@@ -40,10 +58,16 @@ Artifact paths below are relative to the QCluster-Lab root.
 | Eight-qubit WDBC | 4902 | `run-87e76d9cc3054a9f8699250fd87b6567` | `run-cb352265c43d43bf8a4111a09e42da28` | `run-038180bbe8df4c668d32cff96c7f9ad2` |
 | Eight-qubit WDBC | 4903 | `run-23441d5e9c2e441a9b21fb208a7e8cbc` | `run-9d93c955a94d46d18b0cd6f9239de6f7` | `run-b87abca62d7f4c9ea111a708557a257d` |
 
-## End-to-end benchmark (#40)
+## WDBC measurement replay (Notebook 17)
+
+- Study directory `results/noise_experiments/study-40bc6634519a4c20829b8894a1da1930`. The replay records reproduce the sample IDs, graph weights, angles, noise settings, final sampling seeds, and selected grouping of the nine original WDBC runs above. The cost and timing table uses the original records.
+- `wdbc_bitstring_counts_seed_4901.csv`, SHA-256 `a580a7cd26c0b0eb3e1639f84956797b835aa79f33c7dfc02622981e654aaa16`, contains the counts for all observed bitstrings in the three measurement batches for seed 4901. Each condition sums to 1,024 shots. The replay record IDs are `run-090514ece0c04626899dcdb8df156e12` (ideal), `run-b0fb9eda42a54117a9ee0c193828ce5a` (gate only), and `run-be62206ee45345879b4e5819ebca14aa` (readout only).
+- `04_figures/wdbc_final_measurement_counts.png` is the unchanged Notebook 17 histogram export `wdbc_bitstring_counts_seed_4901.png`, SHA-256 `c566846f76dec7815295fed794fc5ccac7d4cb6878ee82daaac2cde556f41ef3`. The highlighted grouping is `00110100` with its complement `11001011`. The respective counts are 3 and 4 for ideal, 3 and 3 for gate only, and 2 and 2 for readout only.
+
+## Historical end-to-end benchmark (#40)
 
 - Source: `notebooks/15_end_to_end_comparison.ipynb` and `configs/end_to_end_comparison.json`. File SHA-256 `9de7ec32d4832b1c9407ed1c70db359b43023a3f183792e32d8df3fd73d038b7`.
-- The baseline evidence uses all 24 v1 records listed below. For each method, medians and extrema come from `metrics.silhouette.value`, `metrics.ari.value`, and `timing.end_to_end_seconds`. `resources.total` supplies the circuit and shot counts. The optimum check uses the notebook's `qaoa_objective_gap` on the saved graph.
+- The earlier 12-sample benchmark used all 24 v1 records listed below. Its medians and extrema came from `metrics.silhouette.value`, `metrics.ari.value`, and `timing.end_to_end_seconds`. `resources.total` supplies the circuit and shot counts. The optimum check used the notebook's `qaoa_objective_gap` on the saved graph.
 - Each run ID below resolves to `results/end_to_end_comparison/<run-id>/record.json` and its sibling exports.
 
 | Subset seed | K-Means run ID | Spectral run ID | QAOA run ID |

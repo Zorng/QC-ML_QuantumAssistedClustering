@@ -10,9 +10,9 @@ Classical and quantum-assisted PCA were compared on matched inputs. The full-fea
 
 For two retained directions, classical PCA captured 63.243% of the scaled feature variance, while the quantum-assisted subspaces captured a mean of 63.128% across three sampling seeds. For four directions, the corresponding values were 79.239% and 78.971%. The reconstructed subspaces were close but not identical to the classical subspaces. These values describe the full fitted population; clustering experiments used smaller selected subsets. Agreement between representations alone does not establish clustering quality.
 
-In the initial benchmark, QAOA selected the exactly enumerated two-group optimum on each of eight matched 12-sample subsets. In a separate optimizer comparison on two eight-sample subsets, the reported final partitions had the same median Silhouette of 0.255 and adjusted Rand index of 0.500 across the optimizer and training-condition groups. Under exact training, the median numbers of objective evaluations were 101 for COBYLA, 400 for SPSA and 366 for Adam. These group summaries do not imply that every returned partition was identical.
+In the five-method benchmark on eight matched subsets of eight WDBC samples, K-Means had the highest median Silhouette (0.347) and adjusted Rand index (0.753) and the shortest median time to partition (8.3 ms). The three QAOA variants reached the same median Silhouette (0.266) and adjusted Rand index (0.495). In ideal finite-shot training, COBYLA used a median of 43 objective evaluations, compared with 400 for SPSA and 366 for Adam. The results describe clustering quality and training effort under the tested settings on one dataset.
 
-For the frozen-angle noise experiment, both modeled noise conditions shifted the exact expected cost slightly below the ideal value; the shifts were smaller than the observed variation between sampled batches.
+For the frozen-angle noise experiment, both modeled noise conditions shifted the exact expected cost slightly below the ideal value. Each shift was smaller than the observed variation between sampled batches. In the example WDBC batch, the selected grouping appeared in 7 ideal shots, 6 gate-noise shots, and 4 readout-noise shots. The decoder selected the same five-to-three partition across all nine WDBC attempts.
 
 ## Challenges and limitations
 

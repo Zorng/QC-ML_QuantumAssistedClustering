@@ -1,15 +1,22 @@
 # Traceability for the clustering results
 
-All cited runs were generated from QCluster-Lab commit `a9536e3b392e4213d6618e2740ec69db29a3bf17` with a clean working tree.
-The v1 records carry source SHA-256 `672ed5a118d94eb60c2dd8dbcc439f1ede064717e55f3ffd93be6047219037ef`.
+The historical baseline, two-subset optimizer study, and noise study used QCluster-Lab commit `a9536e3b392e4213d6618e2740ec69db29a3bf17` with a clean working tree. Those v1 records carry source SHA-256 `672ed5a118d94eb60c2dd8dbcc439f1ede064717e55f3ffd93be6047219037ef`. The five-method study records a separate source revision below.
 Environment: python 3.13.16, numpy 2.5.5, quantum-clustering 0.1.0, scikit-learn 1.9.1, scipy 1.18.1, threadpoolctl 3.8.0, pandas 3.1.1, matplotlib 3.11.2, pennylane 0.45.1.
 Artifact paths below are relative to the QCluster-Lab root.
 
-## End-to-end benchmark (#40)
+## Five-method WDBC benchmark (Notebook 19)
+
+- Study directory `results/final_evaluation/review-4ac2403f2338490f80423cfeca10044f`. Notebook `notebooks/19_final_evaluation.ipynb`, Section 1, and `src/quantum_clustering/final_evaluation.py` document the matched comparison.
+- `source_runs.json` records base commit `62bd1ee2847b2795a26eb3c09491229b9c04608b`, a dirty working tree, and source SHA-256 `f430a20b8e6f05deeb72ae3cdad77b8c102038f8c32079a87772e4e386a91d19`.
+- `matched_method_protocol.json` records subset seeds 4801, 4802, 4803, 4808, 4811, 4812, 4816, and 4817 and the two QAOA seed pairs. Its SHA-256 is `39df0c580eac8d76f4ace322d56bc6ab5912399de55d8289842f31f64844f5d8`.
+- `matched_method_attempts.csv` identifies all 64 `matched_runs/<run-id>/record.json` files. The table uses `matched_method_summary.csv`, SHA-256 `3fff54def049aba79ee33710878381a3226515bfa116f2d0b50052d6c801081f`. Its medians and ranges were checked against the medians of the individual runs within each subset. Training evaluations and shots are separate medians across the 16 attempts per optimizer, from `resources.training` in the run records.
+- `04_figures/wdbc_five_method_matched_subsets.png` is the unchanged `matched_clustering_comparison.png` export from this study. The source plot uses `matched_method_by_subset.csv` and `matched_method_summary.csv`.
+
+## Historical end-to-end benchmark (#40)
 
 - Source: `notebooks/15_end_to_end_comparison.ipynb` and `configs/end_to_end_comparison.json`. File SHA-256 `9de7ec32d4832b1c9407ed1c70db359b43023a3f183792e32d8df3fd73d038b7`.
-- Table X uses all 24 v1 records listed below. For each method, the table uses medians and extrema of `metrics.silhouette.value`, `metrics.ari.value`, and `timing.end_to_end_seconds`. `resources.total` supplies the circuit and shot counts. The optimum check uses the notebook's `qaoa_objective_gap` on the saved graph.
-- Figure X, `04_figures/wdbc_clustering_scores.png`, is an export from these 24 records. Each of the eight lines pairs exactly the same subset seed across the three methods in both panels.
+- The earlier 12-sample benchmark used all 24 v1 records listed below. Its medians and extrema used `metrics.silhouette.value`, `metrics.ari.value`, and `timing.end_to_end_seconds`. `resources.total` supplies the circuit and shot counts. The optimum check used the notebook's `qaoa_objective_gap` on the saved graph.
+- The archived `04_figures/wdbc_clustering_scores.png` is an export from these 24 records. Each of the eight lines pairs the same subset seed across the three methods in both panels.
 - Each run ID below resolves to `results/end_to_end_comparison/<run-id>/record.json` and its sibling exports.
 
 | Subset seed | K-Means run ID | Spectral run ID | QAOA run ID |
@@ -63,3 +70,8 @@ The frozen-angle noise study used the three measurement-root seeds 4901–4903 f
 | Eight-qubit WDBC | 4901 | `run-f14f1aecee8f4e79b83b55a14a9ce379` | `run-5ea158995a384fcc820c830e47a5eb24` | `run-51bf925a4f454a088e4b57229f9747b7` |
 | Eight-qubit WDBC | 4902 | `run-87e76d9cc3054a9f8699250fd87b6567` | `run-cb352265c43d43bf8a4111a09e42da28` | `run-038180bbe8df4c668d32cff96c7f9ad2` |
 | Eight-qubit WDBC | 4903 | `run-23441d5e9c2e441a9b21fb208a7e8cbc` | `run-9d93c955a94d46d18b0cd6f9239de6f7` | `run-b87abca62d7f4c9ea111a708557a257d` |
+
+## WDBC measurement replay (Notebook 17)
+
+- Study directory `results/noise_experiments/study-40bc6634519a4c20829b8894a1da1930`. The replay records reproduce the sample IDs, graph weights, angles, noise settings, final sampling seeds, and selected grouping of the nine original WDBC runs above.
+- `wdbc_bitstring_counts_seed_4901.csv`, SHA-256 `a580a7cd26c0b0eb3e1639f84956797b835aa79f33c7dfc02622981e654aaa16`, contains the 1,024 counts per condition for measurement seed 4901. The two bitstrings for the selected grouping are `00110100` and `11001011`. Their counts sum to 7, 6, and 4 in ideal, gate-only, and readout-only conditions. The corresponding replay records are `run-090514ece0c04626899dcdb8df156e12`, `run-b0fb9eda42a54117a9ee0c193828ce5a`, and `run-be62206ee45345879b4e5819ebca14aa`.
