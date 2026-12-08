@@ -1,0 +1,9 @@
+# Application implementation notes
+
+Implementation inspected at development checkout `f81842e61d657ef378e5784e4b2995762f976fea`. Relevant sources include `app/frontend/src/screens/Pipeline.tsx`, `stages.tsx`, `PairedComparison.tsx`, `RunsScreen.tsx`, `ResultsScreen.tsx`, `HistoryScreen.tsx`, `StoredResults.tsx` and `Zne.tsx`; frontend state and API clients; `app/frontend/src/storage/sync.ts`; and `app/backend/qcluster_api/retention.py` and `app.py`. The guided stages, full-feature quantum-assisted and paired PCA options, ZNE panel, result views and browser save/receipt flow were inspected in code. This report drafting session did not execute the application or verify a deployment. Fixture examples can include replayed previously generated runs; replay itself does not execute them.
+
+The frontend checks and commits a result bundle to IndexedDB before sending a receipt. Backend cleanup is configurable and disabled by default in the inspected code; do not imply that a receipt immediately deletes a server copy. Browser history is scoped to the browser and site, and private browsing or clearing site data can remove it.
+
+## Supplied screenshots
+
+Six user-supplied screenshots are embedded in workflow order: data selection (`index.png`), configuration review (`review_config.png`), execution monitoring (`monitoring.png`), representation comparison (`result_representation_comparison.png`), metric charts (`result_metric_comparison.png`), and the completed run list (`result_list_of_run_in_experiment.png`). They show the interface with Live and Simulation indicators; screenshots illustrate visible states and do not independently establish deployment or broader experimental outcomes. The Data screenshot shows a different configuration from the paired eight-sample example, and monitoring captures an earlier state than the completed list. No ZNE screenshot was supplied.

@@ -38,6 +38,8 @@ This is an assembly aid, not report prose. Topic-local numbers remain unchanged 
 | Section III — Optimization and evaluation | [5] | [16] | scikit-learn — clustering evaluation documentation |
 | Appendix A — Readout calibration snapshot | [1] | [19] | Chapter 5 Quantum Error and Noise — course slides (n.d.) |
 
+Section IV — Application contains no numbered citations in the current draft.
+
 ## Final number by source
 
 | Final report number | Source identity |

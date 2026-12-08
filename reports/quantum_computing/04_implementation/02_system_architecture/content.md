@@ -7,6 +7,8 @@ flowchart LR
     end
     subgraph User[User device]
     B[Browser]
+    S[Browser-local result storage]
+    B --> S
     end
     F[Tailscale Funnel public HTTPS endpoint]
     subgraph Mac[Mac]
@@ -15,7 +17,7 @@ flowchart LR
     P[Python pipeline and simulators]
     N[Jupyter notebook kernel]
     D[Local dataset files]
-    R[Local results and run records]
+    R[Backend result and run-record files]
     A --> J --> P
     N --> P
     D --> P
@@ -29,11 +31,11 @@ flowchart LR
 
 **Figure X.** Selected deployment architecture for the hosted interface and local computation pipeline.
 
-Hugging Face Spaces serves the compiled frontend to the user's browser. In live mode, the browser sends API requests through the public Tailscale Funnel endpoint to FastAPI on the Mac; the static frontend host does not execute those requests. The backend validates submissions and queues work for the shared Python pipeline. Datasets and results remain on the Mac, while a notebook kernel can invoke the reusable methods separately. Vite's proxy is used for local development rather than as the production connection.
+Hugging Face Spaces serves the compiled frontend to the user's browser. In live mode, the browser sends API requests through the public Tailscale Funnel endpoint to FastAPI on the Mac; the static frontend host does not execute those requests. The backend validates submissions and queues work for the shared Python pipeline. Datasets and backend result records are held on the Mac; completed bundles can also be saved in the browser, with backend retention governed separately. A notebook kernel can invoke the reusable methods independently. Vite's proxy is used for local development rather than as the production connection.
 
 For live computation to be available, the Mac must be awake and online, with the backend and tunnel running. The backend must permit the actual hosted frontend origin through its cross-origin configuration, and public run access requires suitable access controls before deployment. Fixture mode instead replays example records without executing an algorithm; it is distinct from an unavailable live backend.
 
-The live interface supports the existing clustering run workflow. The full-feature PCA and zero-noise-extrapolation studies remain separate notebook workflows and are not represented here as integrated application controls. The reported quantum experiments use simulators.
+The live interface supports clustering runs, quantum-assisted PCA choices and zero-noise-extrapolation diagnostics for eligible runs. Dedicated repeated-study workflows also remain available through notebooks. The reported quantum experiments use simulators.
 
 ### Execution environment
 

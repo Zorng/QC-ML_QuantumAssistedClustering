@@ -44,11 +44,13 @@ We first used a four-qubit synthetic fixture and then replayed the eight-qubit W
 | Eight-qubit WDBC | Gate only | 9.90424 | −0.01068 | 9.91438 ± 0.03574 | 0.9449 |
 | Eight-qubit WDBC | Readout only | 9.91412 | −0.00079 | 9.92816 ± 0.03935 | 0.0045 |
 
+Figure X compares the three conditions for the frozen WDBC circuit. Each exact expectation is the cost averaged over all possible outcomes, weighted by their probabilities; each sampled point is the average cost from one 1,024-shot batch. The spread of the batches shows that finite-shot estimates vary even under ideal conditions. Both modeled noise conditions shift the exact expectation slightly below the ideal reference, and each shift is smaller than the observed between-batch SD for that condition. This describes a change in the modeled cost distribution, not an improvement in clustering.
+
 ![Exact probability expectations and the three sampled means per condition for the frozen eight-qubit WDBC circuit](04_figures/wdbc_expectations.png)
 
-**Figure X.** Diamonds show the exact expectations and blue dots show the independent shot batches. The dashed line marks the exact ideal reference.
+**Figure X.** Frozen-angle WDBC cost under ideal, gate-noise and readout-noise conditions. Diamonds show exact expectations, blue dots show individual shot-batch means, and the dashed line marks the exact ideal reference.
 
-All 18 noise attempts were valid, with zero invalid and zero failed. Each counted one final circuit execution and 1,024 simulated shots. It reused the same probability vector for the exact expectation and shot draws. The final-sampling timer covers the probability calculation, any readout transformation, sampling, and decoding. In the WDBC replay both modeled effects shifted the exact expectation slightly downward, and the shift was smaller than the observed between-batch SD in each noisy condition. The lower exact expectation describes a change in the modeled distribution. Silhouette and ARI were outside the scope of this experiment.
+All 18 noise attempts were valid, with zero invalid and zero failed. Each counted one final circuit execution and 1,024 simulated shots. It reused the same probability vector for the exact expectation and shot draws. The final-sampling timer covers the probability calculation, any readout transformation, sampling, and decoding. Silhouette and ARI were outside the scope of this experiment.
 
 These timings describe classical simulation. The results show the behavior of one frozen WDBC instance and a synthetic fixture; they do not describe optimization under noise.
 
