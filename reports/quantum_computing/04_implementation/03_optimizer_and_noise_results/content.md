@@ -1,37 +1,30 @@
 # QAOA optimizer and noise experiments
 
-## Initial end-to-end benchmark
+## Five-method WDBC benchmark
 
-The baseline study compared K-Means, spectral clustering, and QAOA on eight matched subsets of 12 WDBC observations. All methods used two principal components per subset; the QAOA runs used two layers, balance weight 1, exact COBYLA training with a 100-evaluation cap, and 2,048 final shots per subset. All three methods produced eight valid partitions each. QAOA's selected assignments matched its exactly enumerated two-group optimum across the eight subsets. QAOA used 808 simulator circuit executions and a median 1.895 s from preprocessing to partition.
+The benchmark compared K-Means, spectral clustering, and QAOA with COBYLA, SPSA, and Adam on eight disjoint subsets of eight WDBC observations. For clustering, we fitted a z-score scaler and two-component PCA within each subset using features alone. All methods received the same ordered observations and PCA coordinates. The classical methods ran once per subset. Each QAOA optimizer ran twice per subset with matched seed pairs, using eight assignment qubits, depth $p=1$, balance weight 1, initial angles $(0.2,0.2)$, and a full radial basis function graph with median-distance bandwidth. Training used ideal finite-shot simulation with 256 shots per cost evaluation and a cap of 400 evaluations, or 102,400 training shots. Each attempt used another 1,024 shots at the returned angles to select its final assignment [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-## Matched optimizer comparison
+![Median Silhouette, adjusted Rand index, and time to partition for the five clustering methods](04_figures/wdbc_five_method_benchmark.png)
 
-We used two eight-observation WDBC subsets, selected without diagnoses with subset seeds 4801 and 4802. The two runs per subset used distinct optimizer and simulator seed pairs, paired across methods and training conditions. A separate subset with seed 48 was reserved for development. Each comparison held the selected IDs, two principal components, full radial basis function (RBF) graph, median distance bandwidth, balance weight 1, depth $p=1$, and initial angles $(0.2,0.2)$ fixed. Every attempt received 1,024 fresh final shots under the same two-group decoder.
+**Figure X.** Median Silhouette, adjusted Rand index, and end-to-end runtime across eight matched WDBC subsets. All 64 attempts produced valid partitions, with eight attempts per classical method and 16 per QAOA optimizer [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-Both training conditions capped objective evaluations at 400. Exact training used zero shots. Ideal finite-shot training used 256 shots per evaluation with a cap of 102,400 training shots. The optimizer adapters had no automatic restarts or calibration calls. Their accounting includes initial and per-update monitoring, SPSA probes, and every shifted evaluation for Adam. Each evaluation in this comparison executed one simulator circuit. Final sampling and exact enumeration of the matching two-group optimum were accounted for separately.
+Silhouette used the common original 30-feature space, scaled using a separate z-score fit on all 569 WDBC observations without diagnoses. Diagnoses were used only to compute external adjusted Rand index (ARI). Scores and time to partition were summarized first within each subset and then across matched subsets. Runtime covers preprocessing through the returned partition and describes the recorded classical and simulated quantum executions [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-**Table X. Matched optimizer results. Each row summarizes four valid attempts. Brackets give the observed range of exact expectations at the returned angles. All resource columns are training medians.**
+K-Means had the highest median Silhouette and ARI and the shortest median runtime. The three QAOA variants had the same median clustering scores. COBYLA had the shortest median runtime among the QAOA runs. These comparisons describe the sampled subsets and the recorded simulation settings [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-| Training | Optimizer | Exact expectation, median [min, max] | Evaluations / circuits | Shots | Optimizer seconds |
-|---|---|---:|---:|---:|---:|
-| Exact | COBYLA | 9.039 [8.884, 9.195] | 101 / 101 | 0 | 0.333 |
-| Exact | SPSA | 9.068 [8.886, 9.199] | 400 / 400 | 0 | 0.976 |
-| Exact | Adam | 10.035 [9.897, 10.172] | 366 / 366 | 0 | 0.867 |
-| Ideal finite shot | COBYLA | 9.240 [8.940, 9.915] | 40 / 40 | 10,240 | 0.137 |
-| Ideal finite shot | SPSA | 9.046 [8.889, 9.200] | 400 / 400 | 102,400 | 0.991 |
-| Ideal finite shot | Adam | 10.031 [9.893, 10.168] | 366 / 366 | 93,696 | 0.879 |
+## Optimizer training effort in the five-method benchmark
 
-All 24 optimizer attempts were valid, with zero invalid and zero failed. SciPy reported convergence for COBYLA before the cap, leaving a median of 299 evaluations unused in exact training and 360 unused in finite-shot training. SPSA used its budget and completed 133 updates per attempt. Adam completed five updates, leaving 34 evaluations per run. The remaining budget could not cover another 73-evaluation Adam update.
+The comparison uses the same QAOA runs as the benchmark, with 16 valid attempts per optimizer. Each charged objective evaluation used one simulator circuit and 256 training shots. The medians were 43 evaluations and 11,008 shots for COBYLA, 400 evaluations and 102,400 shots for SPSA, and 366 evaluations and 93,696 shots for Adam. The 1,024 shots used to select each final assignment were counted separately [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-![Optimizer progress against evaluations, circuit executions, simulated shots, and elapsed optimizer time in the ideal finite-shot study](04_figures/convergence_ideal_finite_shot.png)
+![Median training cost evaluations and simulated training shots for COBYLA, SPSA, and Adam](04_figures/wdbc_optimizer_training_work.png)
 
-**Figure X.** The optimizer traces show objective estimates at search or monitoring points and cumulative resources. Time covers the classical simulator and optimizer adapter. Preprocessing, final sampling, metrics, and enumeration are outside that timing boundary.
+**Figure X.** Median training evaluations and shots across 16 attempts per optimizer in the matched eight-subset benchmark [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
-The exact expectation in the table averages all possible outcomes at the returned angles. The selected assignment uses the lowest-cost valid bitstring from the final shot batch. The selected assignment matched the exactly enumerated two-group optimum on every attempt. The six groups also shared median Silhouette 0.255 and median adjusted Rand index (ARI) 0.500. Silhouette used the common scaled original features and ARI used diagnoses only after clustering. The differences in expectations and training resources therefore did not translate into differences in these reported partition scores. The two subsets and fixed settings support a descriptive comparison.
+COBYLA returned successfully in all 16 attempts after 37–49 evaluations. After one initial evaluation, SPSA used two perturbation checks and one monitoring check per update, completing 133 updates for $1 + 133 \times 3 = 400$ evaluations. After its initial evaluation, Adam used two shifted evaluations for each of the 28 pair-interaction gates and eight mixer gates, plus one monitoring evaluation per update. It completed five updates for $1 + 5 \times 73 = 366$ evaluations. The 34 remaining evaluations were insufficient for another complete update. The shared budget capped the work per run, and the resource records show how much each adapter used [[1]](ref.md#qcluster-lab-five-method-benchmark).
 
 ## Frozen-angle finite-shot and noise comparison
 
-We first used a four-qubit synthetic fixture and then replayed the eight-qubit WDBC circuit from seed 4801, repeat 1, with the angles returned by finite-shot COBYLA. We held the inputs, graph, objective, depth, and angles fixed. In each case, the ideal, gate-only, and readout-only conditions used three paired measurement seeds with 1,024 shots per attempt. Gate noise used the synthetic Pauli channels. Readout noise used the directional probabilities from the IBM Quantum calibration snapshot reproduced in Appendix A. Zero-noise tests agreed with the ideal probabilities to absolute tolerance $10^{-10}$.
+We first used a four-qubit synthetic fixture and then replayed the eight-qubit WDBC circuit from subset seed 4801, repeat 1. Its frozen angles came from finite-shot COBYLA in the earlier two-subset optimizer study. We held the inputs, graph, objective, depth, and angles fixed. The ideal, gate-only, and readout-only conditions each used three paired measurement seeds with 1,024 shots per attempt. Gate noise used synthetic Pauli channels. Readout noise used the directional probabilities from the IBM Quantum calibration snapshot reproduced in Appendix A. Zero-noise tests agreed with the ideal probabilities to absolute tolerance $10^{-10}$ [[2]](ref.md#qcluster-lab-noise-measurement-replay).
 
 **Table X. Frozen-angle cost and sampling variation. The sampled column gives the mean and sample standard deviation (SD) across three batches.**
 
@@ -50,7 +43,13 @@ Figure X compares the three conditions for the frozen WDBC circuit. Each exact e
 
 **Figure X.** Frozen-angle WDBC cost under ideal, gate-noise and readout-noise conditions. Diamonds show exact expectations, blue dots show individual shot-batch means, and the dashed line marks the exact ideal reference.
 
-All 18 noise attempts were valid, with zero invalid and zero failed. Each counted one final circuit execution and 1,024 simulated shots. It reused the same probability vector for the exact expectation and shot draws. The final-sampling timer covers the probability calculation, any readout transformation, sampling, and decoding. Silhouette and ARI were outside the scope of this experiment.
+![Eight measured bitstrings across the ideal, gate-only, and readout-only conditions in WDBC batch 4901](04_figures/wdbc_final_measurement_counts.png)
+
+**Figure X.** Final measurements in WDBC batch 4901, with 1,024 shots per condition. Each panel shows the same eight outcomes out of 256 possibilities. The first six are the most frequent outcomes pooled across conditions after setting aside the two bitstrings for the selected split. The two rightmost bars, `00110100` and `11001011`, encode the same five-to-three grouping with the cluster labels swapped [[2]](ref.md#qcluster-lab-noise-measurement-replay).
+
+For measurement seed 4901, the selected grouping appeared in 7 ideal shots, 6 gate-noise shots, and 4 readout-noise shots. The decoder chose the valid sampled grouping with the lowest graph cost. All nine WDBC attempts selected the same grouping, with a cost of 6.811. Counts varied across measurement seeds [[2]](ref.md#qcluster-lab-noise-measurement-replay).
+
+All 18 attempts in the frozen-angle study produced valid partitions. The study ran nine attempts on the four-qubit fixture and nine on WDBC, using three measurement seeds for each of the ideal, gate-only, and readout-only conditions. Each attempt used one final circuit execution and 1,024 simulated shots. The final-sampling timer covers probability calculation, any readout transformation, sampling, and decoding. Silhouette and ARI were outside the scope of this experiment.
 
 These timings describe classical simulation. The results show the behavior of one frozen WDBC instance and a synthetic fixture; they do not describe optimization under noise.
 
