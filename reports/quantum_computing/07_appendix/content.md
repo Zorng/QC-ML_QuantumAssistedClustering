@@ -22,3 +22,7 @@ Table X lists $P(\text{record }0\mid\text{prepared }1)$ and $P(\text{record }1\m
 | 7 | 0.00952 | 0.00635 |
 
 The four-qubit fixture uses rows 0–3; the eight-qubit WDBC simulation uses rows 0–7. Logical wire $i$ is associated with snapshot row $i$ as a modelling choice, not as a verified physical-qubit mapping. The simulation applies these values as independent readout errors; it is not a complete simulation of the IBM device. The snapshot reports a relative update time, but the exact readout-calibration timestamp is unavailable. The maintenance notice and the date shown for another calibration field do not establish that timestamp.
+
+## Appendix B. Five-method clustering comparison records
+
+The [full results table](extended_benchmark_table.md) lists the 270 runs without noise and 162 frozen-angle noise replays, one row per attempt. The [detailed CSV](extended_benchmark_runs.csv) identifies the run records and their ideal source runs, and includes training evaluations, shot counts, graph costs, and reasons for unavailable scores.

@@ -28,7 +28,7 @@ Figure X illustrates the monitoring view during an experiment. In this example, 
 
 **Figure X.** Monitoring the status of the runs in an experiment.
 
-Fixture mode instead replays prepared examples. It supports exploration of the interface but does not execute the requested algorithms. The implementation also provides a zero-noise extrapolation diagnostic for eligible completed QAOA runs: it compares expected-cost estimates with and without mitigation for fixed parameters. The diagnostic does not change the clustering assignment. Its availability depends on the backend and source run; it is not a hardware experiment.
+Fixture mode replays prepared examples to illustrate the interface. When the backend supports it, eligible completed QAOA runs can open a prototype zero-noise extrapolation diagnostic that compares simulated expected-cost estimates at fixed angles. Validation of the ZNE component remains incomplete for larger sample subsets.
 
 ### Results comparison and storage
 

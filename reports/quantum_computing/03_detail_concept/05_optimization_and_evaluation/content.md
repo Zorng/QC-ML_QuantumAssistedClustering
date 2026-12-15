@@ -18,7 +18,7 @@ The methods share the declared graph, initial angles and execution condition wit
 
 The studies distinguish ideal exact expectations, ideal finite-shot estimates and noisy simulation. The gate-noise experiment uses specified synthetic channels after executed gates; the separate readout model uses directional probabilities from the IBM Quantum calibration snapshot reproduced in Appendix A, whose exact timestamp is unavailable. These are simulation conditions, not measurements from quantum hardware. The optimizer and noise results in Section IV provide the actual settings and outcomes.
 
-The zero-noise extrapolation diagnostic fixes the circuit angles and disables readout noise. After decomposition to executed gates, it folds gates at scale factors 1, 3 and 5, then uses a linear fit to estimate the zero-noise intercept. Its total shot budget is compared with an unmitigated estimate using the same total budget. The result is an expected-cost diagnostic, not a new partition or evidence of improved clustering.
+The zero-noise extrapolation prototype estimates the expected graph cost at fixed circuit angles with readout noise disabled. After gate decomposition, it folds gates at scales 1, 3, and 5 and uses a linear fit to estimate the zero-noise intercept. The mitigated and unmitigated estimates use the same total shot budget. Validation on larger subsets remains future work.
 
 ### Pipeline evaluation
 
