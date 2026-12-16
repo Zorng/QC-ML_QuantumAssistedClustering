@@ -8,7 +8,7 @@ The planned quantum-assisted approach expresses a graph partition as a binary op
 
 ## Problematic
 
-The project must determine whether a quantum-assisted pipeline can produce meaningful clustering results under clearly stated practical constraints. A low graph objective alone does not establish good clusters: the result depends on feature scaling, the similarity graph, and the balance penalty. A soft penalty can also allow a single-group assignment, which must be reported as invalid for two-cluster evaluation.
+The project examines how clustering quality and computational resource use vary across selected combinations of pipeline components under practical constraints. Assessing the returned groups requires considering the graph objective alongside the clustering quality measures. Feature scaling, the similarity graph, and the balance penalty shape the objective. The soft balance penalty can permit a single-group assignment, which is invalid for two-cluster evaluation.
 
 Classical principal component analysis (PCA) reduces the number of feature dimensions by projecting data onto directions of high variation. Quantum PCA approaches seek related spectral information using quantum states. The method proposed by Lloyd, Mohseni, and Rebentrost assumes access to copies of a quantum state and produces information about its principal directions in quantum form [[2]](ref.md#lloyd2014-qpca). Applying such ideas to classical data also requires accounting for state preparation and obtaining usable classical coordinates for graph construction. A phase-estimation circuit alone does not complete that pipeline, and the costs of preparation, measurement, and reconstruction may be substantial.
 
@@ -18,7 +18,7 @@ QAOA results also depend on circuit depth, parameter optimization, and measureme
 
 ## Project Goal
 
-The goal is to develop and evaluate a reproducible experimental system for graph-based clustering that compares classical methods with quantum-assisted approaches. The study will examine solution quality, computational resources, and the effects of preprocessing and execution settings under comparable conditions. It is an investigation of feasibility and behavior, with no assumed practical quantum advantage.
+The goal is to develop a reproducible experimental system for exploring how classical and quantum-assisted components work together in a clustering pipeline. The study compares selected combinations of feature scaling, data representation, and clustering method on matched inputs. The QAOA experiments also explore classical optimizer choices and simulated noise under specified conditions. The analysis describes patterns and trade-offs in clustering quality and resource use within the configurations and budgets tested.
 
 A planned interactive application will use a FastAPI backend and React frontend, with prepared experiments and defaults for ordinary use and advanced controls for detailed studies. It will support inspection of configurations and results, while run identifiers, configurations, seeds, and development versions provide traceability. Reusable algorithms will be maintained separately from the interface. A secondary semi-supervised binary classification experiment belongs to a separate application mode and does not replace the core clustering study.
 
@@ -41,5 +41,5 @@ Table X. Project objectives and expected outputs
 | Formulate the similarity-graph objective as QUBO and Ising representations. | Equivalent objective costs verified on small assignments. |
 | Compare classical and quantum PCA on common data. | Matched representation and accuracy checks, with preparation, precision, readout and resource costs documented; scalability remains a separate question. |
 | Evaluate QAOA with literature-informed classical optimizers. | Optimizer comparisons recording expected cost, returned assignment cost, sampling, and resource budgets. |
-| Assess clustering against K-Means and spectral clustering baselines and study simulation conditions. | Comparisons under shared evaluation conditions, including ideal finite-shot and parameterized noisy simulations. |
+| Explore selected combinations of feature scaling, representation, and clustering method. | Matched comparisons of clustering quality and resource use for K-Means, spectral clustering, and QAOA, with separate fixed-angle noise comparisons. |
 | Provide an interactive and reproducible experiment workflow. | Application controls and result views, with traceable experimental exports. |
