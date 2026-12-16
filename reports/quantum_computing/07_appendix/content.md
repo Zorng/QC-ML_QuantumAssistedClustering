@@ -25,4 +25,6 @@ The four-qubit fixture uses rows 0–3; the eight-qubit WDBC simulation uses row
 
 ## Appendix B. Five-method clustering comparison records
 
-The [full results table](extended_benchmark_table.md) lists the 270 runs without noise and 162 frozen-angle noise replays, one row per attempt. The [detailed CSV](extended_benchmark_runs.csv) identifies the run records and their ideal source runs, and includes training evaluations, shot counts, graph costs, and reasons for unavailable scores.
+The 270 runs without noise and 162 fixed-angle noise replays are grouped by scaling, representation, sample count, and subset seed. Each configuration has a five-row table for the runs without noise. The eight-sample configurations also have a three-row table for each noise condition. [Full results tables](extended_benchmark_table.md)
+
+The detailed CSV identifies the run records and their ideal source runs. It includes training evaluations, shot counts, graph costs, reasons for unavailable scores, and final sampling times for comparing ideal and noisy QAOA. [Detailed CSV](extended_benchmark_runs.csv)
